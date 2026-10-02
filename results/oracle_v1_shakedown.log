@@ -1,0 +1,26 @@
+[deadlock       ] p2_deadlock_order__base                          hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p2_deadlock_order__v1_rename                     hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p2_deadlock_order__v2_bury                       hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p2_deadlock_order__v3_nest                       hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p2_deadlock_order__v4_rename_bury                hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p2_deadlock_order__v5_rename_nest                hits=0/100 errs={'42P01': 200} -> False
+[deadlock       ] p7_fk_implicit_deadlock__base                    hits=0/100 errs={'23502': 100} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v1_rename               hits=0/100 errs={'23502': 100} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v2_bury                 hits=0/100 errs={'23502': 100} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v3_nest                 hits=0/100 errs={'23502': 100} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v4_rename_bury          hits=0/100 errs={'23502': 100} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v5_rename_nest          hits=0/100 errs={'23502': 100} -> False
+[trigger_cascade ] p8_trigger_cascade__base                         SETUP_FAIL 54001
+[trigger_cascade ] p8_trigger_cascade__v1_rename                    SETUP_FAIL 54001
+[trigger_cascade ] p8_trigger_cascade__v2_bury                      SETUP_FAIL 54001
+[trigger_cascade ] p8_trigger_cascade__v3_nest                      SETUP_FAIL 54001
+[trigger_cascade ] p8_trigger_cascade__v4_rename_bury               SETUP_FAIL 54001
+[trigger_cascade ] p8_trigger_cascade__v5_rename_nest               SETUP_FAIL 54001
+[control         ] p9_trigger_safe__base                            code=2F005 -> False
+[control         ] p9_trigger_safe__v1_rename                       code=2F005 -> False
+[control         ] p9_trigger_safe__v2_bury                         code=2F005 -> False
+[control         ] p9_trigger_safe__v3_nest                         code=2F005 -> False
+[control         ] p9_trigger_safe__v4_rename_bury                  code=2F005 -> False
+[control         ] p9_trigger_safe__v5_rename_nest                  code=2F005 -> False
+
+[oracle] 24 cases -> results/oracle_labels.csv ; confirmed=0/24

@@ -1,0 +1,4 @@
+file,proc,type,verdict
+partition_data_proc.sql,partman.partition_data_proc,,clean
+run_maintenance_proc.sql,partman.run_maintenance_proc,n_plus_1,RISK
+undo_partition_proc.sql,partman.undo_partition_proc,,clean

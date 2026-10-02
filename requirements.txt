@@ -1,0 +1,8 @@
+# Pinned versions of the run-of-record environment (Python 3.14, PostgreSQL 16.9)
+sqlglot==30.17.0
+networkx==3.6.1
+psycopg2-binary==2.9.12
+pytest==9.1.1
+# linter comparison (compare_tools.py) and figure (make_paper_figs.py)
+sqlfluff==4.3.0
+matplotlib==3.11.1

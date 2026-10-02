@@ -1,0 +1,49 @@
+case_id,protocol,observed,hits,trials,confirmed
+p14_key_update_cascade__base,deadlock,"errors={'23503': 50, '40P01': 8}",8,100,True
+p14_key_update_cascade__v1_rename,deadlock,"errors={'23503': 43, '40P01': 11}",11,100,True
+p14_key_update_cascade__v2_bury,deadlock,"errors={'40P01': 16, '23503': 45}",16,100,True
+p14_key_update_cascade__v3_nest,deadlock,"errors={'23503': 46, '40P01': 13}",13,100,True
+p14_key_update_cascade__v4_rename_bury,deadlock,"errors={'23503': 46, '40P01': 6}",6,100,True
+p14_key_update_cascade__v5_rename_nest,deadlock,"errors={'23503': 50, '40P01': 8}",8,100,True
+p14_key_update_cascade__v6_bury_nest,deadlock,"errors={'23503': 30, '40P01': 17}",17,100,True
+p14_key_update_cascade__v7_rename_bury_nest,deadlock,"errors={'23503': 56, '40P01': 5}",5,100,True
+p15_adddrop_trigger_deadlock__base,deadlock,errors={'40P01': 6},6,100,True
+p15_adddrop_trigger_deadlock__v1_rename,deadlock,errors={'40P01': 14},14,100,True
+p15_adddrop_trigger_deadlock__v2_bury,deadlock,errors={'40P01': 5},5,100,True
+p15_adddrop_trigger_deadlock__v3_nest,deadlock,errors={'40P01': 14},14,100,True
+p15_adddrop_trigger_deadlock__v4_rename_bury,deadlock,errors={'40P01': 8},8,100,True
+p15_adddrop_trigger_deadlock__v5_rename_nest,deadlock,errors={'40P01': 17},17,100,True
+p15_adddrop_trigger_deadlock__v6_bury_nest,deadlock,errors={'40P01': 9},9,100,True
+p15_adddrop_trigger_deadlock__v7_rename_bury_nest,deadlock,errors={'40P01': 12},12,100,True
+p2_deadlock_order__base,deadlock,errors={'40P01': 9},9,100,True
+p2_deadlock_order__v1_rename,deadlock,errors={'40P01': 13},13,100,True
+p2_deadlock_order__v2_bury,deadlock,errors={'40P01': 11},11,100,True
+p2_deadlock_order__v3_nest,deadlock,errors={'40P01': 7},7,100,True
+p2_deadlock_order__v4_rename_bury,deadlock,errors={'40P01': 4},4,100,True
+p2_deadlock_order__v5_rename_nest,deadlock,errors={'40P01': 5},5,100,True
+p2_deadlock_order__v6_bury_nest,deadlock,errors={'40P01': 7},7,100,True
+p2_deadlock_order__v7_rename_bury_nest,deadlock,errors={'40P01': 13},13,100,True
+p7_fk_implicit_deadlock__base,deadlock,"errors={'23503': 95, '40P01': 6}",6,100,True
+p7_fk_implicit_deadlock__v1_rename,deadlock,"errors={'23503': 99, '40P01': 4}",4,100,True
+p7_fk_implicit_deadlock__v2_bury,deadlock,"errors={'23503': 98, '40P01': 4}",4,100,True
+p7_fk_implicit_deadlock__v3_nest,deadlock,"errors={'40P01': 2, '23503': 100}",2,100,True
+p7_fk_implicit_deadlock__v4_rename_bury,deadlock,"errors={'23503': 98, '40P01': 3}",3,100,True
+p7_fk_implicit_deadlock__v5_rename_nest,deadlock,"errors={'23503': 98, '40P01': 6}",6,100,True
+p7_fk_implicit_deadlock__v6_bury_nest,deadlock,"errors={'23503': 100, '40P01': 8}",8,100,True
+p7_fk_implicit_deadlock__v7_rename_bury_nest,deadlock,"errors={'23503': 100, '40P01': 2}",2,100,True
+p8_trigger_cascade__base,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v1_rename,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v2_bury,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v3_nest,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v4_rename_bury,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v5_rename_nest,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v6_bury_nest,trigger_cascade,54001,,1,True
+p8_trigger_cascade__v7_rename_bury_nest,trigger_cascade,54001,,1,True
+p9_trigger_safe__base,control,ok,,1,True
+p9_trigger_safe__v1_rename,control,ok,,1,True
+p9_trigger_safe__v2_bury,control,ok,,1,True
+p9_trigger_safe__v3_nest,control,ok,,1,True
+p9_trigger_safe__v4_rename_bury,control,ok,,1,True
+p9_trigger_safe__v5_rename_nest,control,ok,,1,True
+p9_trigger_safe__v6_bury_nest,control,ok,,1,True
+p9_trigger_safe__v7_rename_bury_nest,control,ok,,1,True

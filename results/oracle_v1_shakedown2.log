@@ -1,0 +1,26 @@
+[deadlock       ] p2_deadlock_order__base                          hits=9/100 errs={'40P01': 9} -> True
+[deadlock       ] p2_deadlock_order__v1_rename                     hits=11/100 errs={'40P01': 11} -> True
+[deadlock       ] p2_deadlock_order__v2_bury                       hits=8/100 errs={'40P01': 8} -> True
+[deadlock       ] p2_deadlock_order__v3_nest                       hits=4/100 errs={'40P01': 4} -> True
+[deadlock       ] p2_deadlock_order__v4_rename_bury                hits=5/100 errs={'40P01': 5} -> True
+[deadlock       ] p2_deadlock_order__v5_rename_nest                hits=6/100 errs={'40P01': 6} -> True
+[deadlock       ] p7_fk_implicit_deadlock__base                    hits=0/100 errs={} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v1_rename               hits=0/100 errs={} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v2_bury                 hits=0/100 errs={} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v3_nest                 hits=0/100 errs={} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v4_rename_bury          hits=0/100 errs={} -> False
+[deadlock       ] p7_fk_implicit_deadlock__v5_rename_nest          hits=0/100 errs={} -> False
+[trigger_cascade ] p8_trigger_cascade__base                         code=54001 -> True
+[trigger_cascade ] p8_trigger_cascade__v1_rename                    code=54001 -> True
+[trigger_cascade ] p8_trigger_cascade__v2_bury                      code=54001 -> True
+[trigger_cascade ] p8_trigger_cascade__v3_nest                      code=54001 -> True
+[trigger_cascade ] p8_trigger_cascade__v4_rename_bury               code=54001 -> True
+[trigger_cascade ] p8_trigger_cascade__v5_rename_nest               code=54001 -> True
+[control         ] p9_trigger_safe__base                            code=ok -> True
+[control         ] p9_trigger_safe__v1_rename                       code=ok -> True
+[control         ] p9_trigger_safe__v2_bury                         code=ok -> True
+[control         ] p9_trigger_safe__v3_nest                         code=ok -> True
+[control         ] p9_trigger_safe__v4_rename_bury                  code=ok -> True
+[control         ] p9_trigger_safe__v5_rename_nest                  code=ok -> True
+
+[oracle] 24 cases -> results/oracle_labels.csv ; confirmed=18/24

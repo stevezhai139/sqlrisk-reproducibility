@@ -1,0 +1,3 @@
+file,proc,type,verdict
+usp_error_pair.sql,dbo.uspPrintError,,clean
+usp_error_pair.sql,dbo.uspLogError,,clean

@@ -1,0 +1,11 @@
+file,proc,type,verdict
+delivery.sql,DELIVERY,deadlock,RISK
+neword.sql,NEWORD,non_termination,DEFER_LLM
+neword.sql,NEWORD,non_termination,DEFER_LLM
+neword.sql,NEWORD,rbar,RISK
+neword.sql,NEWORD,deadlock,RISK
+ostat.sql,OSTAT,non_termination,DEFER_LLM
+ostat.sql,OSTAT,n_plus_1,RISK
+payment.sql,PAYMENT,non_termination,DEFER_LLM
+payment.sql,PAYMENT,rbar,RISK
+slev.sql,SLEV,cartesian_blowup,DEFER_LLM
