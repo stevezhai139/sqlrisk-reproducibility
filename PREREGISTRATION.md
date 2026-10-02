@@ -154,7 +154,9 @@ that were not recorded as dated amendments at the time they were made.
    shared safe pool of 30–50 procedures. Run of record: 15 base cases (12 structural positives
    across nine risk types, one semantic routing case, two controls), each in eight variants (the
    base plus seven transform chains built from renaming, burial, and nesting) = 120 files and
-   176 checks. Controls contribute 48 checks, not a pool of 30–50 procedures. The move from
+   176 checks. Controls are the two control cases plus a safe twin for four of the positives
+   (six control procedures per variant, 48 checks), not a safe twin for every base scenario and
+   not a pool of 30–50 procedures. The move from
    wave 1 to this design was not recorded as an amendment.
 2. **Cases added after the preregistration.** The trigger-swap case (p15) was added on
    13 August 2026, about three hours after the preregistration was committed, without an
