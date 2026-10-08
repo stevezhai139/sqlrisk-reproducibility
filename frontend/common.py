@@ -158,3 +158,90 @@ def read_meta_headers(text: str):
 
 def strip_line_comments(text: str) -> str:
     return "\n".join(ln for ln in text.splitlines() if not re.match(r"\s*--", ln))
+
+
+_DOLLAR_TAG_RE = re.compile(r"\$([A-Za-z_][A-Za-z_0-9]*)?\$")
+
+
+def _ident_char(ch: str) -> bool:
+    return ch != "" and (ch.isalnum() or ch in "_$")
+
+
+def _skip_quoted(text: str, i: int, close: str, backslash: bool = False) -> int:
+    """Index just past the literal or quoted identifier opened at text[i];
+    a doubled closing character is an escaped one (and, for E'...', a
+    backslash escapes the next character). Unterminated: end of text."""
+    j, n = i + 1, len(text)
+    while j < n:
+        c = text[j]
+        if backslash and c == "\\":
+            j += 2
+        elif c == close and text[j + 1:j + 2] == close:
+            j += 2
+        elif c == close:
+            return j + 1
+        else:
+            j += 1
+    return n
+
+
+def strip_block_comments(text: str, dialect: str = "pg") -> str:
+    """Blank out comments, keeping every newline so line structure survives:
+    /* ... */ (nested, as PostgreSQL and T-SQL allow) and '--' to end of line.
+    Comment markers do not count inside '...' literals (and E'...' in PG),
+    "..." identifiers, T-SQL [...] identifiers, or PG $tag$...$tag$ strings.
+    A bare $$...$$ region (a routine body, or a plain $$ string) is scanned on
+    its own, so a quote inside it cannot unbalance the rest of the file. An
+    unterminated /* returns its region unchanged rather than blanking to the
+    end. Known limit: backslash escapes in plain literals
+    (standard_conforming_strings=off) are not recognised.
+    Added 2026-10-08: an 'END IF;' inside a commented-out block used to end the
+    parsed body early (corpus_real/pgpartman)."""
+    out, i, n, depth = [], 0, len(text), 0
+    while i < n:
+        two = text[i:i + 2]
+        c = text[i]
+        if depth:
+            if two == "/*":
+                depth += 1; out.append("  "); i += 2
+            elif two == "*/":
+                depth -= 1; out.append("  "); i += 2
+            else:
+                out.append("\n" if c == "\n" else " "); i += 1
+            continue
+        if two == "/*":
+            depth = 1; out.append("  "); i += 2
+            continue
+        if two == "--":
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            out.append(" " * (j - i)); i = j
+            continue
+        if c == "'":
+            estr = (dialect == "pg" and text[i - 1:i] in ("E", "e")
+                    and not _ident_char(text[i - 2:i - 1]))
+            j = _skip_quoted(text, i, "'", backslash=estr)
+        elif c == '"':
+            j = _skip_quoted(text, i, '"')
+        elif c == "[" and dialect == "tsql":
+            j = _skip_quoted(text, i, "]")
+        elif (c == "$" and dialect == "pg" and not _ident_char(text[i - 1:i])
+              and _DOLLAR_TAG_RE.match(text, i)):
+            tag = _DOLLAR_TAG_RE.match(text, i).group(0)
+            k = text.find(tag, i + len(tag))
+            if tag == "$$":
+                if k < 0:
+                    out.append(tag); i += len(tag)
+                    continue
+                inner = text[i + 2:k]
+                out.append("$$" + strip_block_comments(inner, dialect) + "$$")
+                i = k + 2
+                continue
+            j = n if k < 0 else k + len(tag)
+        else:
+            out.append(c); i += 1
+            continue
+        out.append(text[i:j]); i = j
+    if depth:
+        return text
+    return "".join(out)

@@ -9,7 +9,7 @@
 --   FOR-UPDATE(P_odd). Expected 40P01 on interleave; 23503 noise when the
 --   migration commits first and the odd/even code no longer exists (same
 --   accepted-noise class as p7).
--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): fox_personnel
+-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): fox_personnel
 --   codes encode MUTABLE rank (here the first letter denotes the employee type).
 --   A staff member earning a degree triggers an identity migration: UPDATE of the
 --   PRIMARY KEY itself. With ON UPDATE CASCADE the ENGINE silently rewrites every
@@ -44,7 +44,7 @@ $$ LANGUAGE plpgsql;
 -- PROC: ibis_p14b_migrate_identity
 -- RISK: deadlock
 -- SUBTYPE: structural_implicit
--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code B02002 -> lecturer code
+-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
 --   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
 --   and the CASCADE rewrites wren_teaching_log children (implicit write edge).
 CREATE OR REPLACE PROCEDURE ibis_p14b_migrate_identity(old_code text, new_code text) AS $$

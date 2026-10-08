@@ -14,6 +14,7 @@ import re
 
 from ir.schema import FK, SchemaModel, Trigger
 from . import frontend_pg
+from .common import strip_block_comments
 
 _TABLE_RE = re.compile(r"(?is)CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w\.]+)\s*\((.*?)\)\s*;")
 _INLINE_FK_RE = re.compile(r"(?is)\bREFERENCES\s+([\w\.]+)((?:\s*\([^)]*\))?(?:\s+ON\s+(?:UPDATE|DELETE)\s+\w+(?:\s+\w+)?)*)")
@@ -31,7 +32,7 @@ _TRIGGER_RE = re.compile(
 
 
 def load_case(path: str):
-    raw = open(path).read()
+    raw = strip_block_comments(open(path).read())
     schema = SchemaModel()
 
     for m in _TABLE_RE.finditer(raw):

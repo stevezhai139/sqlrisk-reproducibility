@@ -17,13 +17,13 @@ turn those results into the paper's tables and figure.
 | `gen_corpus.py` | deterministic corpus generator (seed 20260813) |
 | `sanity_gate.py` | the precondition gate (176 checks) |
 | `scorer.py` | per-procedure detections and the benchmark aggregate |
-| `oracle_pg.py` | live-PostgreSQL oracle (two workers, barrier-synchronised, 100 trials per deadlock case) |
+| `oracle_pg.py` | live-PostgreSQL oracle (deadlock cases: two barrier-synchronised workers, 100 trials each; trigger-cascade and trigger-control cases: a single `CALL`) |
 | `scan_real.py` | exploratory scan of `corpus_real/` |
 | `compare_tools.py` | sqlfluff comparison on the same files |
 | `make_paper_tables.py`, `make_paper_figs.py` | tables and figure from `results/` |
-| `results/` | recorded outputs of the run of record, plus three oracle shakedown logs |
+| `results/` | recorded outputs of the run of record, plus three oracle shakedown logs; the pg_partman scan was re-recorded on 8 October 2026 after a parser fix (`PREREGISTRATION.md`, "Deviations", item 10) |
 | `paper/generated/` | the generated tables and figure as used in the paper |
-| `tests/` | regression tests (23) |
+| `tests/` | regression tests (31) |
 | `PREREGISTRATION.md` | the preregistration, its amendment, and the deviations from it |
 
 ## Scope, stated plainly
@@ -39,6 +39,10 @@ turn those results into the paper's tables and figure.
   four later structural checks and the implicit-edge layer are exercised on PL/pgSQL only.
 - Deadlock hit counts depend on thread interleavings; a rerun of the oracle confirms or refutes
   each case but will not reproduce the recorded counts digit for digit.
+- In the key-update case (p14) p14a's `GROUND_TRUTH` header describes the analyzer's
+  table-level cycle (personnel and teaching_log through the foreign-key and cascade edges);
+  its `ORACLE_NOTE` describes the run-time cycle the oracle reproduces: two parent rows,
+  key-shared by one worker and key-updated by the other in opposite orders.
 
 ## Requirements
 
@@ -53,7 +57,7 @@ All commands run from the repository root, with the virtual environment active.
 
 | Paper item | Command | Output (recorded copy in this repository) |
 |---|---|---|
-| regression tests | `python3 -m pytest tests -q` | `23 passed` |
+| regression tests | `python3 -m pytest tests -q` | `31 passed` |
 | corpus (120 files) | `python3 gen_corpus.py --wave 2` | `corpus_gen/`, `results/corpus_manifest.csv` (byte-identical on regeneration) |
 | gate (176 checks) | `python3 sanity_gate.py` | `TOTAL pass=176 fail=0 (120 files)` |
 | Table 2, Fig. 1 (oracle) | `createdb sqlrisk_oracle` then `python3 oracle_pg.py --dsn "dbname=sqlrisk_oracle" --force` | `results/oracle_labels.csv` (48 rows; `--force` overwrites the recorded run) |
@@ -61,7 +65,7 @@ All commands run from the repository root, with the virtual environment active.
 | Table 3 (TPC-C scan) | `python3 scan_real.py --set tpcc_pg` | `results/real_scan_tpcc_pg.csv` |
 | other real code | `python3 scan_real.py --set pgpartman`; `python3 scan_real.py --set adventureworks_tsql --dialect tsql` | `results/real_scan_pgpartman.csv`, `results/real_scan_adventureworks_tsql.csv` |
 | Table 4 (linter) | `python3 compare_tools.py` | `results/tool_compare.csv`, `paper/generated/tab_compare.tex` (sqlfluff 4.3.0) |
-| tables and figure | `python3 make_paper_tables.py`; `python3 make_paper_figs.py` | `paper/generated/` |
+| tables and figure | `python3 make_paper_tables.py`; `python3 make_paper_figs.py` | `paper/generated/` (the figure PDF differs only in its embedded creation date) |
 
 Everything except the oracle is deterministic and needs no database. The oracle builds a fresh
 schema per case from the case file itself, seeds it, and runs the declared protocol; it refuses

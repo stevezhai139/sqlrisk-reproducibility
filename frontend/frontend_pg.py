@@ -21,7 +21,7 @@ import re
 import networkx as nx
 
 from ir import Node, Proc
-from .common import stmt_facts, read_meta_headers, strip_line_comments
+from .common import stmt_facts, read_meta_headers, strip_line_comments, strip_block_comments
 
 DIALECTS = ("postgres", None)
 KEYED_RE = re.compile(r"(?i)SELECT.*WHERE\s+[\w\.]+\s*=\s*[a-z_][\w]*(\.[\w]+)?\b")
@@ -205,7 +205,7 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
 def load_file(path: str):
     raw = open(path).read()
     meta = read_meta_headers(raw)
-    clean = strip_line_comments(raw)
+    clean = strip_line_comments(strip_block_comments(raw))
     out = []
     for idx, (name, body) in enumerate(split_procedures(clean)):
         Node.reset_ids()

@@ -6,7 +6,7 @@ to the project's private version history on **13 August 2026, 12:45 (UTC+7)**, b
 oracle run of the same day; its one amendment was committed on **1 September 2026, 13:43
 (UTC+7)**. The translation keeps the original structure and content, including plans that were
 not carried out. The section "Deviations from this preregistration" at the end was written on
-2 October 2026, after the run of record, and lists where the reported study departs from the
+2 October 2026 (item 10 added on 8 October 2026), after the run of record, and lists where the reported study departs from the
 plan. Citations marked TO-VERIFY were unverified at the time of writing and are kept as written.
 
 Original heading: "benchmark v1 + PG oracle (v2 — decisions D1–D4 entered 13 August 2026; locked
@@ -145,7 +145,7 @@ uses a fresh odd/even pair, never reused across trials. Criterion: confirmed iff
 
 ---
 
-## Deviations from this preregistration (recorded 2 October 2026)
+## Deviations from this preregistration (recorded 2 October 2026; item 10 added 8 October 2026)
 
 Written after the run of record (1 September 2026). These are departures from the plan above
 that were not recorded as dated amendments at the time they were made.
@@ -184,3 +184,11 @@ that were not recorded as dated amendments at the time they were made.
 9. **Lock record.** The original states that it locks once the lead author has read it through,
    and its file name carried the word "draft"; the commit of 13 August 2026 is the only record
    of the lock.
+10. **Parser fix and re-scan (8 October 2026).** The frontends now strip `/* ... */` and trailing
+    `--` comments before parsing (`frontend/common.py`, called from `frontend_pg.py`,
+    `frontend_tsql.py` and `schema_pg.py`; `tests/test_block_comments.py`). Only
+    `corpus_real/pgpartman` contains block comments; its scan was rerun, and two verdicts changed
+    from clean to non_termination (DEFER). The 23 earlier tests still pass (31 with the new file);
+    the sanity gate, `results/benchmark.csv`, `results/detections.csv`, the TPC-C and AdventureWorks
+    scans and `results/tool_compare.csv` re-derive unchanged. The same day, two comment lines in the
+    p14 case headers were translated to English (no SQL changed; the oracle strips comment lines).
