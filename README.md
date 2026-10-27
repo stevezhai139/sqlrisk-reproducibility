@@ -60,7 +60,7 @@ All commands run from the repository root, with the virtual environment active.
 | regression tests | `python3 -m pytest tests -q` | `31 passed` |
 | corpus (120 files) | `python3 gen_corpus.py --wave 2` | `corpus_gen/`, `results/corpus_manifest.csv` (byte-identical on regeneration) |
 | gate (176 checks) | `python3 sanity_gate.py` | `TOTAL pass=176 fail=0 (120 files)` |
-| Table 2, Fig. 1 (oracle) | `createdb sqlrisk_oracle` then `python3 oracle_pg.py --dsn "dbname=sqlrisk_oracle" --force` | `results/oracle_labels.csv` (48 rows; `--force` overwrites the recorded run) |
+| Table 2, Fig. 2 (oracle) | `createdb sqlrisk_oracle` then `python3 oracle_pg.py --dsn "dbname=sqlrisk_oracle" --force` | `results/oracle_labels.csv` (48 rows; `--force` overwrites the recorded run) |
 | Table 1 (benchmark) | `python3 scorer.py` | `results/detections.csv`, `results/benchmark.csv` |
 | Table 3 (TPC-C scan) | `python3 scan_real.py --set tpcc_pg` | `results/real_scan_tpcc_pg.csv` |
 | other real code | `python3 scan_real.py --set pgpartman`; `python3 scan_real.py --set adventureworks_tsql --dialect tsql` | `results/real_scan_pgpartman.csv`, `results/real_scan_adventureworks_tsql.csv` |
