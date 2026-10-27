@@ -5,7 +5,6 @@ p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT05,True
-p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT02,True
 p14_key_update_cascade__base,sqlfluff,LT02,True
 p14_key_update_cascade__base,sqlfluff,LT02,True
@@ -13,6 +12,7 @@ p14_key_update_cascade__base,sqlfluff,LT02,True
 p14_key_update_cascade__base,sqlfluff,LT02,True
 p14_key_update_cascade__base,sqlfluff,LT01,True
 p14_key_update_cascade__base,sqlfluff,LT02,True
+p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__base,sqlfluff,LT05,True
 p14_key_update_cascade__v1_rename,sqlfluff,LT05,True
@@ -36,7 +36,7 @@ p14_key_update_cascade__v1_rename,sqlfluff,LT01,True
 p14_key_update_cascade__v1_rename,sqlfluff,LT02,True
 p14_key_update_cascade__v1_rename,sqlfluff,LT05,True
 p14_key_update_cascade__v1_rename,sqlfluff,LT05,True
-p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
+p14_key_update_cascade__v1_rename,sqlfluff,LT05,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
@@ -52,7 +52,7 @@ p14_key_update_cascade__v2_bury,sqlfluff,LT01,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT02,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
-p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
+p14_key_update_cascade__v2_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
@@ -66,6 +66,7 @@ p14_key_update_cascade__v3_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT01,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT02,True
+p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v3_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v4_rename_bury,sqlfluff,LT05,True
@@ -89,6 +90,7 @@ p14_key_update_cascade__v4_rename_bury,sqlfluff,LT01,True
 p14_key_update_cascade__v4_rename_bury,sqlfluff,LT02,True
 p14_key_update_cascade__v4_rename_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v4_rename_bury,sqlfluff,LT05,True
+p14_key_update_cascade__v4_rename_bury,sqlfluff,LT05,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
@@ -110,7 +112,7 @@ p14_key_update_cascade__v5_rename_nest,sqlfluff,LT01,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
-p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
+p14_key_update_cascade__v5_rename_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
@@ -124,6 +126,7 @@ p14_key_update_cascade__v6_bury_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT01,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT02,True
+p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v6_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT05,True
@@ -145,6 +148,7 @@ p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT02,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT01,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT02,True
+p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT05,True
 p14_key_update_cascade__v7_rename_bury_nest,sqlfluff,LT05,True
 p15_adddrop_trigger_deadlock__base,sqlfluff,LT05,True

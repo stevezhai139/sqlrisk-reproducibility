@@ -21,7 +21,7 @@ turn those results into the paper's tables and figure.
 | `scan_real.py` | exploratory scan of `corpus_real/` |
 | `compare_tools.py` | sqlfluff comparison on the same files |
 | `make_paper_tables.py`, `make_paper_figs.py` | tables and figure from `results/` |
-| `results/` | recorded outputs of the run of record, plus three oracle shakedown logs; the pg_partman scan was re-recorded on 8 October 2026 after a parser fix (`PREREGISTRATION.md`, "Deviations", item 10) |
+| `results/` | recorded outputs of the run of record, plus three oracle shakedown logs; the pg_partman scan was re-recorded on 8 October 2026 after a parser fix, and `tool_compare.csv` on 27 October 2026 after two p14 comment lines were translated (`PREREGISTRATION.md`, "Deviations", items 10 and 11) |
 | `paper/generated/` | the generated tables and figure as used in the paper |
 | `tests/` | regression tests (31) |
 | `PREREGISTRATION.md` | the preregistration, its amendment, and the deviations from it |
@@ -77,6 +77,34 @@ before the protocols were fixed: the first run failed on setup; in the second th
 case produced no deadlock (a non-key update of the parent row is compatible with the child's
 key-share lock, so the case was rewritten to delete the parent); the third confirmed it, and the
 foreign-key violation noise (SQLSTATE 23503) was first observed there.
+
+## Table 4 in detail: what the linter reads, and the rule mapping
+
+The paper's Table 4 runs sqlfluff 4.3.0 (`dialect=postgres`, default configuration) over the
+120 corpus files and the five TPC-C procedures (`compare_tools.py`). The paper summarizes the
+points below in one paragraph; until 27 October 2026 they sat in a note under the table.
+
+- sqlfluff's postgres dialect parses each dollar-quoted routine body as a single string literal,
+  so no statement inside a body is linted; its rules see only the statements outside the bodies.
+- *Risk-class flags* count files with a finding from a rule that targets one of our risk
+  classes. By our mapping these are AM08 and CV12, which flag an explicit `JOIN` without an `ON`
+  or `USING` clause; neither inspects comma-separated `FROM` lists, the form our cartesian cases
+  take. Reviewed and left out: PG01/PG02 (DDL lock duration, not lock-order cycles; off by
+  default), ST05 (subqueries in `FROM`/`JOIN`), ST11 (unused join), CV09 (blocked words, empty
+  by default).
+- *Non-layout flags* count files with any finding outside sqlfluff's layout (`LT`) family.
+- The base file of the two-worker deadlock case p2 (`corpus_gen/p2_deadlock_order__base.sql`)
+  passes with zero findings.
+- SQLCheck and TSQLLint are compared by their documented rule lists, and for one TSQLLint rule by
+  its source:
+  - SQLCheck's rule set contains no concurrency or procedural-risk family; its nested-subquery
+    check, which fires on any nested `SELECT`, correlated or not, covers our
+    correlated-subquery class.
+  - TSQLLint has no lock-order or deadlock rule. Its delete-where and update-where rules match
+    our missing-`WHERE` DML class, its disallow-cursors rule flags any cursor, leaking or not,
+    and its join-keyword rule flags every comma join. That rule is not in TSQLLint's README rule list;
+    it is defined in `source/TSQLLint.Infrastructure/Rules/JoinKeywordRule.cs`. The T-SQL
+    renderings of six base cases are in `corpus/`.
 
 ## Third-party code
 

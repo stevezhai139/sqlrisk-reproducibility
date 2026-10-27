@@ -192,3 +192,9 @@ that were not recorded as dated amendments at the time they were made.
     the sanity gate, `results/benchmark.csv`, `results/detections.csv`, the TPC-C and AdventureWorks
     scans and `results/tool_compare.csv` re-derive unchanged. The same day, two comment lines in the
     p14 case headers were translated to English (no SQL changed; the oracle strips comment lines).
+11. **Linter output re-recorded (27 October 2026).** One of the two p14 comment lines translated in
+    item 10 is two characters longer in English (81 characters, over sqlfluff's limit of 80). A rerun
+    of `compare_tools.py` in this repository therefore adds one line-length (LT05) finding to each of
+    the four renamed p14 variants and no longer reproduced `results/tool_compare.csv` byte for byte.
+    The file was re-recorded here: 631 findings instead of the run of record's 627. Table 4 is
+    unchanged.
