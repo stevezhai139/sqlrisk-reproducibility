@@ -23,8 +23,13 @@ turn those results into the paper's tables and figure.
 | `make_paper_tables.py`, `make_paper_figs.py` | tables and figure from `results/` |
 | `results/` | recorded outputs of the run of record, plus three oracle shakedown logs; the pg_partman scan was re-recorded on 8 October 2026 after a parser fix, and `tool_compare.csv` on 27 October 2026 after two p14 comment lines were translated (`PREREGISTRATION.md`, "Deviations", items 10 and 11) |
 | `paper/generated/` | the generated tables and figure as used in the paper |
-| `tests/` | regression tests (31) |
-| `PREREGISTRATION.md` | the preregistration, its amendment, and the deviations from it |
+| `kst_cases/` | the cases of the second amendment: a deadlock case with an internal COMMIT, six near-miss controls, copies of the four base cases that deadlock, and a TPC-C schema with ten foreign keys, its data and the five HammerDB procedures; `manifest.csv` lists the 26 pairs |
+| `analyzers/modes.py`, `frontend/lock_ops.py` | the modes E (only the locks that statements request) and M (PostgreSQL's lock modes, COMMIT and ROLLBACK); mode I is the default and the version of the submission. The paper calls E, I and M the basic, extended and refined version |
+| `ablation_kst.py`, `proof_old_files.py` | what the three modes report for every pair of the manifest, and on the 120 generated files |
+| `oracle_kst.py`, `kst_server.sh` | the live runs of the second amendment, on a PostgreSQL server of their own |
+| `tests/` | regression tests (31), tests of the modes (97) and of `oracle_kst.py` (21) |
+| `PREREGISTRATION.md` | the preregistration, its first amendment, and the deviations from it |
+| `PREREGISTRATION_AMENDMENT_2.md` | the second amendment, committed before its first measurement; its results are added after the official run |
 
 ## Scope, stated plainly
 
@@ -57,7 +62,7 @@ All commands run from the repository root, with the virtual environment active.
 
 | Paper item | Command | Output (recorded copy in this repository) |
 |---|---|---|
-| regression tests | `python3 -m pytest tests -q` | `31 passed` |
+| regression tests | `python3 -m pytest tests -q` | `128 passed, 1 skipped`; with a server of its own (`bash kst_server.sh start`, then `eval "$(bash kst_server.sh env)"`) `149 passed` |
 | corpus (120 files) | `python3 gen_corpus.py --wave 2` | `corpus_gen/`, `results/corpus_manifest.csv` (byte-identical on regeneration) |
 | gate (176 checks) | `python3 sanity_gate.py` | `TOTAL pass=176 fail=0 (120 files)` |
 | Table 2, Fig. 2 (oracle) | `createdb sqlrisk_oracle` then `python3 oracle_pg.py --dsn "dbname=sqlrisk_oracle" --force` | `results/oracle_labels.csv` (48 rows; `--force` overwrites the recorded run) |
@@ -108,7 +113,8 @@ points below in one paragraph; until 27 October 2026 they sat in a note under th
 
 ## Third-party code
 
-`corpus_real/` redistributes small excerpts of third-party code for analysis only; each file
+`corpus_real/` and `kst_cases/tpcc/hammerdb_procs.sql` (the five HammerDB procedures, unchanged)
+redistribute small excerpts of third-party code for analysis only; each file
 carries its source URL, licence, and retrieval date in its header (HammerDB: GPL-3.0;
 pg_partman: PostgreSQL License; AdventureWorks sample scripts: MIT). The rest of this
 repository is the authors' own work.

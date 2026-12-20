@@ -3,8 +3,8 @@
 **About this file.** This is an English translation of the project's preregistration, with
 personal names removed for double-blind review. The original was written in Thai and committed
 to the project's private version history on **13 August 2026, 12:45 (UTC+7)**, before the first
-oracle run of the same day; its one amendment was committed on **1 September 2026, 13:43
-(UTC+7)**. The translation keeps the original structure and content, including plans that were
+oracle run of the same day; its first amendment was committed on **1 September 2026, 13:43
+(UTC+7)**. A second amendment is in `PREREGISTRATION_AMENDMENT_2.md`. The translation keeps the original structure and content, including plans that were
 not carried out. The section "Deviations from this preregistration" at the end was written on
 2 October 2026 (item 10 added on 8 October 2026), after the run of record, and lists where the reported study departs from the
 plan. Citations marked TO-VERIFY were unverified at the time of writing and are kept as written.

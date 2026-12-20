@@ -31,7 +31,7 @@ _TRIGGER_RE = re.compile(
     r"([\w\s,]+?)\s+ON\s+([\w\.]+).*?EXECUTE\s+(?:FUNCTION|PROCEDURE)\s+([\w\.]+)\s*\(")
 
 
-def load_case(path: str):
+def load_case(path: str, exact: bool = False):
     raw = strip_block_comments(open(path).read())
     schema = SchemaModel()
 
@@ -59,7 +59,7 @@ def load_case(path: str):
                        if e.strip())
         trig_specs.append((name, timing, events, table, fn))
 
-    all_procs = frontend_pg.load_file(path)
+    all_procs = frontend_pg.load_file(path, exact)
     fn_names = {fn for *_x, fn in trig_specs}
     by_name = {p.name.split(".")[-1]: p for p in all_procs}
 
@@ -74,5 +74,6 @@ def load_case(path: str):
         schema.triggers.append(Trigger(name=name, table=table, events=events,
                                        timing=timing, function=fn, fn_writes=writes))
 
+    schema.all_procs = all_procs       # mode M reads the trigger functions again
     procs = [p for p in all_procs if p.name.split(".")[-1] not in fn_names]
     return schema, procs

@@ -53,13 +53,26 @@ def _tokenize(body: str):
     return body.split()
 
 
-def build_cfg(name: str, body: str) -> nx.DiGraph:
+_DECL_LOCK_RE = re.compile(r"(?i)\bFOR\s+(?:NO\s+KEY\s+UPDATE|UPDATE|KEY\s+SHARE|SHARE)\b")
+
+
+def build_cfg(name: str, body: str, exact: bool = False) -> nx.DiGraph:
+    """exact=False: the graph of the accepted version, unchanged.
+    exact=True (mode M): also the path around an IF without ELSE, exception
+    handlers as alternatives that start where their block started, the jumps of
+    EXIT and CONTINUE, ELSEIF as a spelling of ELSIF, a node for the condition of
+    each ELSIF, and g.graph["unread"] = what the parser may have lost."""
+    unread = []
+    elsif = {"ELSIF", "ELSEIF"} if exact else {"ELSIF"}
     # strip DECLARE section (vars only; no control flow) — keep from BEGIN
     m = re.search(r"(?is)\bBEGIN\b", body)
     if m:
+        if _DECL_LOCK_RE.search(body[:m.start()]):
+            unread.append("locking cursor declared before BEGIN")
         body = body[m.start():]
     toks = _tokenize(body)
-    g = nx.DiGraph()
+    g = nx.DiGraph(unread=unread)
+    loops = []                 # exact: (loop node, exits by EXIT)
     entry, exit_ = Node("proc_entry", f"ENTRY {name}"), Node("proc_exit", "EXIT")
     g.add_node(entry.id, n=entry)
     g.add_node(exit_.id, n=exit_)
@@ -94,6 +107,7 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
 
     def parse_seq(frontier, stop_kws):
         """Parse statements until one of stop_kws (consumed by caller)."""
+        start = list(frontier)
         while pos[0] < len(toks):
             t = peek()
             if t is None:
@@ -101,6 +115,14 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
             up = t.upper()
             if up in stop_kws:
                 return frontier
+            if exact and up == "EXCEPTION":
+                nxt()
+                after = list(frontier)      # the block ended without an error
+                while peek() and peek().upper() == "WHEN":
+                    read_until_kw("THEN")
+                    nxt()
+                    after += parse_seq(start, {"END", "WHEN"})
+                return after
             if up == "BEGIN":
                 nxt()
                 frontier = parse_seq(frontier, {"END"})
@@ -115,6 +137,7 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 g.add_node(loop.id, n=loop)
                 for pid in frontier:
                     g.add_edge(pid, loop.id)
+                loops.append((loop.id, []))
                 body_exits = parse_seq([loop.id], {"END"})
                 nxt()                      # END
                 if peek() and peek().upper() == "LOOP":
@@ -122,7 +145,8 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 skip_semicolon()
                 for be in body_exits:
                     g.add_edge(be, loop.id)
-                frontier = [loop.id]
+                _, jumps = loops.pop()
+                frontier = [loop.id] + (body_exits + jumps if exact else [])
                 continue
             if up == "FOR":
                 nxt()
@@ -135,6 +159,7 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 g.add_node(loop.id, n=loop)
                 for pid in frontier:
                     g.add_edge(pid, loop.id)
+                loops.append((loop.id, []))
                 body_exits = parse_seq([loop.id], {"END"})
                 nxt()
                 if peek() and peek().upper() == "LOOP":
@@ -142,7 +167,8 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 skip_semicolon()
                 for be in body_exits:
                     g.add_edge(be, loop.id)
-                frontier = [loop.id]
+                _, jumps = loops.pop()
+                frontier = [loop.id] + (body_exits + jumps if exact else [])
                 continue
             if up == "LOOP":               # bare LOOP ... EXIT WHEN ... END LOOP
                 nxt()
@@ -150,6 +176,7 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 g.add_node(loop.id, n=loop)
                 for pid in frontier:
                     g.add_edge(pid, loop.id)
+                loops.append((loop.id, []))
                 body_exits = parse_seq([loop.id], {"END"})
                 nxt()
                 if peek() and peek().upper() == "LOOP":
@@ -157,7 +184,8 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 skip_semicolon()
                 for be in body_exits:
                     g.add_edge(be, loop.id)
-                frontier = [loop.id]
+                _, jumps = loops.pop()
+                frontier = [loop.id] + (body_exits + jumps if exact else [])
                 continue
             if up == "IF":
                 nxt()
@@ -167,18 +195,26 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
                 g.add_node(br.id, n=br)
                 for pid in frontier:
                     g.add_edge(pid, br.id)
-                then_exits = parse_seq([br.id], {"ELSE", "ELSIF", "END"})
+                then_exits = parse_seq([br.id], {"ELSE", "END"} | elsif)
                 merged = list(then_exits)
-                while peek() and peek().upper() in ("ELSE", "ELSIF"):
+                has_else = False
+                while peek() and peek().upper() in {"ELSE"} | elsif:
                     kw = nxt().upper()
-                    if kw == "ELSIF":
-                        read_until_kw("THEN")
+                    has_else = has_else or kw == "ELSE"
+                    if kw in elsif:
+                        cond = read_until_kw("THEN")
                         nxt()
-                    merged += parse_seq([br.id], {"ELSE", "ELSIF", "END"})
+                        if exact:          # read only when the conditions before it are false
+                            before, br = br, Node("if", f"IF {cond}")
+                            g.add_node(br.id, n=br)
+                            g.add_edge(before.id, br.id)
+                    merged += parse_seq([br.id], {"ELSE", "END"} | elsif)
                 nxt()                      # END
                 if peek() and peek().upper() == "IF":
                     nxt()
                 skip_semicolon()
+                if exact and not has_else:
+                    merged.append(br.id)
                 if not any(True for _ in merged):
                     merged = [br.id]
                 frontier = merged or [br.id]
@@ -190,6 +226,13 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
             g.add_node(node.id, n=node)
             for pid in frontier:
                 g.add_edge(pid, node.id)
+            if exact and loops:
+                jump = re.match(r"(?i)(EXIT|CONTINUE)\b\s*(?!WHEN\b)(\w+)?", node.sql)
+                for lid, jumps in (loops if jump and jump.group(2) else loops[-1:]):
+                    if jump:
+                        jumps.append(node.id)
+                    if jump and jump.group(1).upper() == "CONTINUE":
+                        g.add_edge(node.id, lid)
             frontier = [node.id]
         return frontier
 
@@ -199,17 +242,21 @@ def build_cfg(name: str, body: str) -> nx.DiGraph:
     exits = parse_seq([entry.id], {"END"})
     for e in exits:
         g.add_edge(e, exit_.id)
+    # CASE statements, FOREACH and labels end the body too early: say so (mode M)
+    rest = [t for t in toks[pos[0]:] if t != ";"]
+    if len(rest) > 1 and not (len(rest) == 2 and rest[0].upper() == "END"):
+        unread.append("text after the END of the body: " + " ".join(rest[:6]))
     return g
 
 
-def load_file(path: str):
+def load_file(path: str, exact: bool = False):
     raw = open(path).read()
     meta = read_meta_headers(raw)
     clean = strip_line_comments(strip_block_comments(raw))
     out = []
     for idx, (name, body) in enumerate(split_procedures(clean)):
         Node.reset_ids()
-        g = build_cfg(name, body)
+        g = build_cfg(name, body, exact)
         proc = Proc(name=name, cfg=g, meta=meta[idx] if idx < len(meta) else {},
                     dialect=Dialect.name)
         for nid, d in g.nodes(data=True):

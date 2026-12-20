@@ -45,10 +45,13 @@ def _headers(path):
     return metas, raw
 
 
-def collect_findings(path):
+def collect_findings(path, mode="I"):
     """Shared harness core: per-proc metas + full findings dict (name -> risks).
-    Single source of truth for 'detected' — used by the gate AND scorer.py."""
+    Single source of truth for 'detected' — used by the gate AND scorer.py.
+    mode: E, I (default, the accepted version) or M, see analyzers/modes.py."""
     metas, raw = _headers(path)
+    if mode != "I":
+        return metas, _findings_e_or_m(path, mode)
     has_schema = bool(re.search(r"(?i)CREATE\s+(TABLE|TRIGGER)", raw))
     if has_schema:
         schema, procs = schema_pg.load_case(path)
@@ -72,6 +75,26 @@ def collect_findings(path):
         for p in procs:
             found[p.name.split(".")[-1]].extend(deadlock_risks_for(p, wf, cycles))
     return metas, found
+
+
+def _findings_e_or_m(path, mode):
+    """E and M with the same other checks as I. The trigger-cascade check stays
+    on in E: it is about termination, not about locks."""
+    from analyzers import modes
+    schema, procs, locks = modes.load(path, mode)
+    found = {p.name.split(".")[-1]: analyze_proc(p, frontend_pg.Dialect, mode == "M") for p in procs}
+    if mode == "M":
+        for name, rs in modes.deadlock_findings_m(procs, locks).items():
+            found[name.split(".")[-1]].extend(rs)
+    else:
+        wf, cycles = deadlock_scan(procs)
+        for p in procs:
+            found[p.name.split(".")[-1]].extend(swap_instance_deadlock_risks(p, None)
+                                                + deadlock_risks_for(p, wf, cycles))
+    for c in trigger_cascade_risks(schema)[0] if schema is not None else []:
+        for p in procs:
+            found[p.name.split(".")[-1]].append(c)
+    return found
 
 
 def evaluate_file(path):

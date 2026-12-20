@@ -34,8 +34,10 @@ def classify_loops(proc, dialect) -> list:
     return findings
 
 
-def analyze_proc(proc, dialect) -> list:
-    """Per-proc structural risks (deadlock is corpus-level, see deadlock_scan)."""
+def analyze_proc(proc, dialect, loop_body_only=False) -> list:
+    """Per-proc structural risks (deadlock is corpus-level, see deadlock_scan).
+    loop_body_only (mode M): the row-by-row check looks at the statements of the
+    loop only, not at every statement that follows the loop."""
     risks = []
     for nid, f in proc.facts.items():
         if f["recursive_cte"]:
@@ -78,6 +80,8 @@ def analyze_proc(proc, dialect) -> list:
     for loop_id in proc.nodes_of_kind("while", "cursor_while"):
         body_writes = []
         for b in _nx.descendants(proc.cfg, loop_id):
+            if loop_body_only and not _nx.has_path(proc.cfg, b, loop_id):
+                continue
             bf = proc.facts.get(b)
             if bf and bf["tables_written"] and proc.cfg.nodes[b]["n"].kind == "stmt":
                 body_writes += bf["tables_written"]

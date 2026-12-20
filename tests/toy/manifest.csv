@@ -1,0 +1,5 @@
+case,kind,base,schema_file,proc_file,first,second,expected
+dead,deadlock,,toy.sql,toy.sql,toy_two,toy_two,deadlock
+safe,control,,toy.sql,toy.sql,toy_up,toy_up,no_deadlock
+cut,control,,toy_commit.sql,toy_commit.sql,toy_two,toy_two,no_deadlock
+p2,deadlock,,toy.sql,toy.sql,toy_two,toy_two,deadlock
