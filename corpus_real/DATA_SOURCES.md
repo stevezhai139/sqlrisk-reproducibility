@@ -1,28 +1,34 @@
 # corpus_real — third-party stored procedures (provenance ledger)
 
 Rule: every file carries SOURCE / URL / LICENSE / RETRIEVED in its header and
-`GROUND_TRUTH: unknown`. These files are exploratory: they have no constructed labels, are
-scanned only through `scan_real.py`, and never enter the sanity gate or the oracle.
+`GROUND_TRUTH: unknown`. These files are exploratory: they have no constructed labels and never
+enter the sanity gate. `scan_real.py` scans them, and `compare_tools.py` runs a linter on the five
+HammerDB files. A copy of the five HammerDB procedures (`kst_cases/tpcc/hammerdb_procs.sql`) was
+analyzed in pairs and loaded into a test database on 21 December 2026, and NEWORD, DELIVERY and
+PAYMENT were run there.
 
 ## tpcc_pg/ — 5 procedures, retrieved 2026-09-01
 HammerDB `pgoltp.tcl`: the TPC-C PostgreSQL stored procedures NEWORD, DELIVERY, PAYMENT, OSTAT
-and SLEV. Licence GPL-3.0 (upstream); kept for attribution and used for analysis only.
+and SLEV. Licence GPL, version 3 or later (upstream); see `THIRD_PARTY.md`.
 Chosen because they are genuine server-side procedures, concurrency-heavy by design
 (multi-table writes, per-line loops), and widely known.
 
 Scan (`results/real_scan_tpcc_pg.csv`):
 - NEWORD and DELIVERY: deadlock (RISK) — a table-level wait-for cycle over `orders` and
-  `new_order` in the written lock order (`scan_real.py` runs the explicit scan only, and these
-  files carry no DDL, so no implicit edges are added). The pair has not been executed against
-  the oracle. Four of the five procedures (all but SLEV, and including the read-only OSTAT)
-  ship with an exception handler for `serialization_failure OR deadlock_detected OR
-  no_data_found`, so the handlers are not evidence of this particular cycle.
+  `new_order` in the written lock order (`scan_real.py` looks only for cycles of requested locks. It
+  runs no swap check, so it does not show the warning about two calls of PAYMENT in Table IV of the
+  final paper. These files carry no DDL, so no implicit edges are added). On 21 December 2026 the pair was run
+  with the ten foreign keys of TPC-C declared (`kst_cases/tpcc/`): no deadlock in 500 trials in
+  which the two calls overlapped (`results/kst/m3c_neword_delivery/`). Four of the five
+  procedures (all but SLEV, and including the read-only OSTAT) ship with an exception handler
+  for `serialization_failure OR deadlock_detected OR no_data_found`, so the handlers are not
+  evidence of this particular cycle.
 - NEWORD and PAYMENT: rbar (RISK) — false positives. No loop in either procedure contains DML
   (NEWORD's loops fill and sum arrays; PAYMENT's loop walks a cursor to the median customer by
   name). The rbar check in `analyzers/analyzers.py` collects `nx.descendants` of the loop
   header, and in this control-flow graph those include every statement after the loop. The
   defect was found after the run of record and is left in place so that the recorded results
-  re-derive unchanged.
+  re-derive unchanged. The refined version (mode `M`) counts only the statements inside the loop.
 - OSTAT: n_plus_1 (RISK) — false positive. The N+1 check is procedure-level (a row loop plus an
   equality-keyed query anywhere in the body); OSTAT's row loop issues no query.
 - NEWORD, PAYMENT, OSTAT: non_termination (DEFER).
@@ -60,10 +66,10 @@ lines of the script, so larger procedures in the same file are not included.
 Scan (`results/real_scan_adventureworks_tsql.csv`): both clean. Three T-SQL idioms found while
 loading them are covered by `tests/test_tsql_real_idioms.py`.
 
-The five extraction idioms counted in the paper (Section VII) are: DML inside data-modifying CTEs
+The submitted version of the paper counted five extraction idioms: DML inside data-modifying CTEs
 and identifier case (TPC-C), and bracketed identifiers, a parameter list before `AS`, and `INSERT`
 without `INTO` (AdventureWorks). The join-bridge change is a change of definition, and the comment
 handling of 8 October 2026 a defect fix (`PREREGISTRATION.md`, "Deviations", item 10).
 
-Planned extensions: the First Responder Kit `sp_Blitz` procedures (MIT), `sp_whoisactive` (MIT),
-the larger AdventureWorks procedures, and license-filtered procedures mined from GitHub.
+Planned extensions, after a check of their licenses: the First Responder Kit `sp_Blitz` procedures,
+`sp_whoisactive`, the larger AdventureWorks procedures, and license-filtered procedures mined from GitHub.

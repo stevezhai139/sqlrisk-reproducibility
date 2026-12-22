@@ -1,0 +1,28 @@
+[
+ {
+  "first": "NEWORD",
+  "second": "DELIVERY",
+  "trials": 101,
+  "valid": 100,
+  "waits": 0,
+  "states": {
+   "ok/ok": 100,
+   "23503/not_run": 1
+  },
+  "deadlocks": 0,
+  "seconds": 0.7
+ },
+ {
+  "first": "DELIVERY",
+  "second": "NEWORD",
+  "trials": 101,
+  "valid": 100,
+  "waits": 0,
+  "states": {
+   "ok/ok": 100,
+   "ok/23503": 1
+  },
+  "deadlocks": 0,
+  "seconds": 0.7
+ }
+]

@@ -1,0 +1,144 @@
+[
+ {
+  "case": "p2",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 100,
+  "hits_client": 100,
+  "hits_counter": 100,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "40P01": 100,
+   "ok": 100
+  },
+  "seconds": 107.6
+ },
+ {
+  "case": "p7",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 100,
+  "hits_client": 100,
+  "hits_counter": 100,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 49,
+   "40P01": 100,
+   "23503": 51
+  },
+  "seconds": 107.5
+ },
+ {
+  "case": "p15",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 100,
+  "hits_client": 100,
+  "hits_counter": 100,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 100,
+   "40P01": 100
+  },
+  "seconds": 107.6
+ },
+ {
+  "case": "n1",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "23503": 100,
+   "ok": 100
+  },
+  "seconds": 7.2
+ },
+ {
+  "case": "n2",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 200
+  },
+  "seconds": 7.8
+ },
+ {
+  "case": "n4",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 200
+  },
+  "seconds": 23.0
+ },
+ {
+  "case": "n5",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": false,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 200
+  },
+  "seconds": 7.9
+ },
+ {
+  "case": "h1",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": false,
+  "trials": 100,
+  "hits": 55,
+  "hits_client": 55,
+  "hits_counter": 55,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 145,
+   "40P01": 55
+  },
+  "seconds": 69.9
+ }
+]

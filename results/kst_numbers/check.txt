@@ -1,0 +1,105 @@
+Check of the official results against section 7 of the amendment
+folder <home>/Desktop/Research Papers/SE Research/sqlrisk/results/kst
+folders read: m1_modes, m1_old_files, m2_delayed_a, m2_delayed_b, m2_normal_a, m2_normal_b, m3a_counter, m3b_hold, m3c_neword_delivery, m3c_other_pairs
+m3_load: ten foreign keys, data complete
+
+== Start and end of the runs
+m1_modes               2026-12-21T12:31:01+07:00  to  2026-12-21T12:31:33+07:00
+m2_delayed_a           2026-12-21T12:34:29.142+07:00  to  2026-12-21T12:41:47.627+07:00
+m2_normal_a            2026-12-21T12:43:47.393+07:00  to  2026-12-21T12:46:17.901+07:00
+m2_delayed_b           2026-12-21T12:49:29.875+07:00  to  2026-12-21T12:51:33.258+07:00
+m2_normal_b            2026-12-21T12:52:57.555+07:00  to  2026-12-21T12:53:51.753+07:00
+m3a_counter            2026-12-21T12:58:02.712+07:00  to  2026-12-21T13:00:00.460+07:00
+m3b_hold               2026-12-21T13:04:52.262+07:00  to  2026-12-21T13:04:54.884+07:00
+m3c_neword_delivery    2026-12-21T13:05:25.422+07:00  to  2026-12-21T13:05:31.062+07:00
+m3c_other_pairs        2026-12-21T13:06:07.507+07:00  to  2026-12-21T13:06:23.055+07:00
+code and cases with the same md5 in all live runs: yes
+
+== H1, warnings (W warning, D only DEFER, -- neither; predicted value in brackets if it differs)
+p2                  E W   I W   M W 
+p7                  E --  I W   M W 
+p14                 E --  I W   M W 
+p15                 E --  I W   M W 
+h1                  E --  I --  M W 
+n1                  E --  I --  M --
+n2                  E --  I W   M --
+n3                  E --  I W   M --
+n4                  E --  I W   M W 
+n5                  E W   I W   M --
+n6                  E --  I W   M --
+NEWORD_NEWORD       E --  I --  M D 
+NEWORD_DELIVERY     E W   I W   M W 
+NEWORD_PAYMENT      E --  I W   M --
+NEWORD_OSTAT        E --  I --  M --
+NEWORD_SLEV         E --  I --  M --
+DELIVERY_DELIVERY   E --  I --  M --
+DELIVERY_PAYMENT    E --  I W   M --
+DELIVERY_OSTAT      E --  I --  M --
+DELIVERY_SLEV       E --  I --  M --
+PAYMENT_PAYMENT     E W   I W   M --
+PAYMENT_OSTAT       E --  I --  M --
+PAYMENT_SLEV        E --  I --  M --
+OSTAT_OSTAT         E --  I --  M --
+OSTAT_SLEV          E --  I --  M --
+SLEV_SLEV           E --  I --  M --
+H1: every cell as predicted; the twelve cells of p2, p7, p14 and p15 were known before and cannot support it
+total dead, cases as registered: (1, 4, 5) of 5, predicted (1, 4, 5)
+total ctl, cases as registered: (1, 5, 1) of 6, predicted (1, 5, 1)
+total pair, cases as registered: (2, 4, 1) of 15, predicted (2, 4, 1)
+E and I differ on p7: E --, I W
+E and I differ on p14: E --, I W
+E and I differ on p15: E --, I W
+E and I differ on n2: E --, I W
+E and I differ on n3: E --, I W
+E and I differ on n4: E --, I W
+E and I differ on n6: E --, I W
+E and I differ on NEWORD_PAYMENT: E --, I W
+E and I differ on DELIVERY_PAYMENT: E --, I W
+only DEFER, NEWORD_NEWORD, mode M: NEWORD holds orders (new row, statement) and requests new_order (new row, statement) ; NEWORD holds new_order (new row, statement) and requests orders (FOR KEY SHARE, foreign key new_order to orders) [the table was locked before in this transaction, at least as strongly] || NEWORD holds orders (new row, statement) and requests stock (FOR NO KEY UPDATE, statement) ; NEWORD holds stock (FOR NO KEY U
+
+== H2, live runs of the cases
+delayed   p2   deadlocks 100 of 100 (client 100, counter 100); overlapped 100; valid 100; states {'40P01': 100, 'ok': 100}
+delayed   p7   deadlocks 100 of 100 (client 100, counter 100); overlapped 100; valid 100; states {'ok': 49, '40P01': 100, '23503': 51}
+delayed   p14  deadlocks 100 of 100 (client 100, counter 100); overlapped 100; valid 100; states {'ok': 100, '40P01': 100}
+delayed   p15  deadlocks 100 of 100 (client 100, counter 100); overlapped 100; valid 100; states {'ok': 100, '40P01': 100}
+delayed   h1   deadlocks 55 of 100 (client 55, counter 55); overlapped 100; valid 100; states {'ok': 145, '40P01': 55}
+delayed   n1   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'23503': 100, 'ok': 100}
+delayed   n2   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'ok': 200}
+delayed   n3   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'ok': 100, '23503': 100}
+delayed   n4   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'ok': 200}
+delayed   n5   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'ok': 200}
+delayed   n6   deadlocks 0 of 100 (client 0, counter 0); overlapped 100; valid 100; states {'ok': 200}
+normal    p2   deadlocks 18 of 500 (client 18, counter 18); overlapped 77; valid 500; states {'ok': 982, '40P01': 18}
+normal    p7   deadlocks 8 of 500 (client 8, counter 8); overlapped 49; valid 500; states {'ok': 495, '23503': 497, '40P01': 8}
+normal    p14  deadlocks 22 of 500 (client 22, counter 22); overlapped 72; valid 500; states {'ok': 753, '23503': 225, '40P01': 22}
+normal    p15  deadlocks 24 of 500 (client 24, counter 24); overlapped 66; valid 500; states {'ok': 976, '40P01': 24}
+normal    h1   deadlocks 14 of 500 (client 14, counter 14); overlapped 62; valid 500; states {'ok': 986, '40P01': 14}
+normal    n1   deadlocks 0 of 500 (client 0, counter 0); overlapped 73; valid 500; states {'23503': 500, 'ok': 500}
+normal    n2   deadlocks 0 of 500 (client 0, counter 0); overlapped 60; valid 500; states {'ok': 1000}
+normal    n3   deadlocks 0 of 500 (client 0, counter 0); overlapped 58; valid 500; states {'ok': 500, '23503': 500}
+normal    n4   deadlocks 0 of 500 (client 0, counter 0); overlapped 71; valid 500; states {'ok': 1000}
+normal    n5   deadlocks 0 of 500 (client 0, counter 0); overlapped 71; valid 500; states {'ok': 1000}
+normal    n6   deadlocks 0 of 500 (client 0, counter 0); overlapped 59; valid 500; states {'ok': 1000}
+
+== H3, TPC-C
+3a: the counter rose in 100 of 100 trials, the client saw 0 errors 40P01, the second client waited in 10 of 10
+3b: ND: 0 waits in 100 valid trials of 101; states {'ok/ok': 100, '23503/not_run': 1}; DELIVERY did not deliver the chosen order in 0 trials
+3b: DN: 0 waits in 100 valid trials of 101; states {'ok/ok': 100, 'ok/23503': 1}; DELIVERY did not deliver the chosen order in 0 trials
+3c: NEWORD_DELIVERY: deadlocks 0 in 500 valid trials of 502; warned by E I M; not valid: 0 by too little overlap, 2 by an error {'23503': 2}; excluded rate without a deadlock 1.0%; DELIVERY did not deliver the chosen order in 0 trials
+3c: NEWORD_PAYMENT: deadlocks 0 in 500 valid trials of 519; warned by I; not valid: 10 by too little overlap, 9 by an error {'23503': 9}; excluded rate without a deadlock 1.0%; DELIVERY did not deliver the chosen order in 0 trials
+3c: DELIVERY_PAYMENT: deadlocks 0 in 500 valid trials of 508; warned by I; not valid: 8 by too little overlap, 0 by an error {}; excluded rate without a deadlock 1.0%; DELIVERY did not deliver the chosen order in 0 trials
+3c: PAYMENT_PAYMENT: deadlocks 0 in 500 valid trials of 519; warned by E I; not valid: 19 by too little overlap, 0 by an error {}; excluded rate without a deadlock 1.0%; DELIVERY did not deliver the chosen order in 0 trials
+
+== Rows of the decision table that apply (amendment, section 7)
+* No TPC-C pair deadlocks
+    -> the warnings are reported as false alarms for these procedures and these trials, with the bound of section 6
+    4 pairs were run
+
+== Sentences of the paper and the response
+- every "0 of 500" needs the number of trials that overlapped next to it (names overlap.<case>)
+- h1 is found by reading COMMIT and not by added locks; do not call it a deadlock that needs an added lock
+- p14 counts as found at table level only
+- if two names print the same number, read the sentence again: it may say more than the numbers do
+
+== Names without a value
+none

@@ -1,0 +1,21 @@
+{
+ "handler": {
+  "case": "p2",
+  "protocol": "handler",
+  "pause_s": 0.05,
+  "one_transaction": false,
+  "trials": 100,
+  "hits": 100,
+  "hits_client": 0,
+  "hits_counter": 100,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 200
+  },
+  "seconds": 107.6
+ },
+ "hold_waits": 10,
+ "counting_method_works": true
+}

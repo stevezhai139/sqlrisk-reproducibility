@@ -1,0 +1,45 @@
+[
+ {
+  "case": "NEWORD_PAYMENT",
+  "protocol": "pairs",
+  "trials": 519,
+  "valid": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 19,
+  "states": {
+   "ok": 1029,
+   "23503": 9
+  },
+  "seconds": 5.4
+ },
+ {
+  "case": "DELIVERY_PAYMENT",
+  "protocol": "pairs",
+  "trials": 508,
+  "valid": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 8,
+  "states": {
+   "ok": 1016
+  },
+  "seconds": 4.8
+ },
+ {
+  "case": "PAYMENT_PAYMENT",
+  "protocol": "pairs",
+  "trials": 519,
+  "valid": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 19,
+  "states": {
+   "ok": 1038
+  },
+  "seconds": 5.4
+ }
+]

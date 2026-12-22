@@ -1,0 +1,17 @@
+[
+ {
+  "case": "NEWORD_DELIVERY",
+  "protocol": "pairs",
+  "trials": 502,
+  "valid": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 2,
+  "states": {
+   "ok": 1002,
+   "23503": 2
+  },
+  "seconds": 5.6
+ }
+]

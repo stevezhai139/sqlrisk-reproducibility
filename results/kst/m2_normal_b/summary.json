@@ -1,0 +1,56 @@
+[
+ {
+  "case": "p14",
+  "protocol": "normal",
+  "pause_s": 0.0,
+  "one_transaction": true,
+  "trials": 500,
+  "hits": 22,
+  "hits_client": 22,
+  "hits_counter": 22,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 72,
+  "states": {
+   "ok": 753,
+   "23503": 225,
+   "40P01": 22
+  },
+  "seconds": 32.9
+ },
+ {
+  "case": "n3",
+  "protocol": "normal",
+  "pause_s": 0.0,
+  "one_transaction": true,
+  "trials": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 58,
+  "states": {
+   "ok": 500,
+   "23503": 500
+  },
+  "seconds": 10.4
+ },
+ {
+  "case": "n6",
+  "protocol": "normal",
+  "pause_s": 0.0,
+  "one_transaction": true,
+  "trials": 500,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 59,
+  "states": {
+   "ok": 1000
+  },
+  "seconds": 10.8
+ }
+]

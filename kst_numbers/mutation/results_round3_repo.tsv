@@ -1,0 +1,608 @@
+m0000	num	32	100	99	KILLED	0.2
+m0001	num	32	100	101	KILLED	0.2
+m0002	op	46	+	-	KILLED	0.1
+m0003	num	57	1	0	KILLED	4.3
+m0004	num	57	1	2	KILLED	4.4
+m0005	num	57	4	3	KILLED	4.5
+m0006	num	57	4	5	KILLED	4.5
+m0007	num	57	5	4	KILLED	4.3
+m0008	num	57	5	6	KILLED	4.4
+m0009	num	57	1	0	KILLED	4.3
+m0010	num	57	1	2	KILLED	4.3
+m0011	num	57	5	4	KILLED	4.3
+m0012	num	57	5	6	KILLED	4.4
+m0013	num	57	1	0	KILLED	4.3
+m0014	num	57	1	2	KILLED	4.4
+m0015	num	57	2	1	KILLED	4.5
+m0016	num	57	2	3	KILLED	4.5
+m0017	num	57	4	3	KILLED	4.4
+m0018	num	57	4	5	KILLED	4.4
+m0019	num	57	1	0	KILLED	3.8
+m0020	num	57	1	2	KILLED	3.7
+m0021	not	100	not 		KILLED	0.1
+m0022	op	105	==	!=	KILLED	0.2
+m0023	in	119	in	not in	KILLED	0.2
+m0024	op	120	==	!=	KILLED	0.2
+m0025	name	126	or	and	KILLED	0.2
+m0026	op	126	+	-	KILLED	0.2
+m0027	op	128	==	!=	KILLED	0.2
+m0028	num	128	20	19	KILLED	0.2
+m0029	num	128	20	21	KILLED	0.2
+m0030	op	132	==	!=	KILLED	0.2
+m0031	op	133	-	+	KILLED	0.2
+m0032	op	133	-	+	KILLED	0.2
+m0033	op	134	>	>=	KILLED	7.9
+m0034	op	134	>	<	KILLED	7.9
+m0035	num	134	1	0	KILLED	7.9
+m0036	num	134	1	2	KILLED	7.9
+m0037	op	140	==	!=	KILLED	0.2
+m0038	name	142	or	and	KILLED	0.2
+m0039	name	142	or	and	KILLED	0.8
+m0040	op	144	==	!=	KILLED	0.2
+m0041	op	144	==	!=	KILLED	0.2
+m0042	op	146	==	!=	KILLED	0.2
+m0043	op	146	==	!=	KILLED	0.2
+m0044	num	146	20	19	KILLED	0.2
+m0045	num	146	20	21	KILLED	0.2
+m0046	op	147	-	+	KILLED	0.2
+m0047	op	147	<=	<	SURVIVED	9.5
+m0048	op	147	<=	>	KILLED	0.2
+m0049	name	149	or	and	KILLED	4.2
+m0050	op	157	==	!=	KILLED	0.2
+m0051	name	157	and	or	KILLED	1.9
+m0052	op	157	==	!=	KILLED	0.2
+m0053	op	158	==	!=	KILLED	0.2
+m0054	num	158	120	119	KILLED	0.2
+m0055	num	158	120	121	KILLED	0.2
+m0056	op	159	==	!=	KILLED	0.2
+m0057	num	162	1	0	KILLED	0.2
+m0058	num	162	1	2	KILLED	0.2
+m0059	num	163	0	1	KILLED	0.2
+m0060	op	163	==	!=	KILLED	0.2
+m0061	in	164	in	not in	KILLED	0.2
+m0062	num	164	1	0	KILLED	0.2
+m0063	num	164	1	2	KILLED	2.9
+m0064	num	166	2	1	KILLED	0.2
+m0065	num	166	2	3	KILLED	0.2
+m0066	num	166	1	0	KILLED	0.2
+m0067	num	166	1	2	KILLED	0.2
+m0068	num	167	2	1	KILLED	8.1
+m0069	num	167	2	3	KILLED	0.2
+m0070	op	168	!=	==	KILLED	8.0
+m0071	op	169	-	+	KILLED	8.1
+m0072	op	179	==	!=	KILLED	0.2
+m0073	name	180	or	and	KILLED	0.2
+m0074	name	180	False	True	KILLED	0.2
+m0075	name	182	or	and	KILLED	0.2
+m0076	op	182	==	!=	KILLED	0.2
+m0077	op	190	-	+	KILLED	0.2
+m0078	op	190	-	+	KILLED	0.2
+m0079	op	190	<	<=	SURVIVED	9.5
+m0080	op	190	<	>	KILLED	0.2
+m0081	not	191	not 		KILLED	0.2
+m0082	name	191	or	and	KILLED	0.2
+m0083	op	191	<	<=	SURVIVED	9.7
+m0084	op	191	<	>	KILLED	3.0
+m0085	num	191	0	1	KILLED	3.0
+m0086	in	192	in	not in	KILLED	0.2
+m0087	op	193	>	>=	KILLED	0.2
+m0088	op	193	>	<	KILLED	0.2
+m0089	name	194	or	and	KILLED	0.2
+m0090	num	202	0	1	KILLED	0.2
+m0091	num	202	0	1	KILLED	0.2
+m0092	num	202	0	1	KILLED	0.2
+m0093	num	202	0	1	KILLED	0.2
+m0094	num	202	0	1	KILLED	0.2
+m0095	num	202	0	1	KILLED	0.2
+m0096	num	202	0	1	KILLED	0.2
+m0097	num	202	0	1	KILLED	3.8
+m0098	op	205	==	!=	KILLED	0.2
+m0099	op	208	==	!=	KILLED	0.2
+m0100	name	208	and	or	KILLED	8.6
+m0101	op	208	==	!=	KILLED	0.2
+m0102	op	208	//	/	KILLED	0.2
+m0103	op	209	!=	==	KILLED	0.2
+m0104	op	211	-	+	KILLED	0.2
+m0105	num	211	0	1	KILLED	0.2
+m0106	op	211	*	/	KILLED	0.2
+m0107	num	211	1000	999	KILLED	0.2
+m0108	num	211	1000	1001	KILLED	0.2
+m0109	op	211	<	<=	SURVIVED	9.7
+m0110	op	211	<	>	KILLED	0.2
+m0111	notin	214	not in	in	KILLED	0.2
+m0112	op	215	>=	>	KILLED	6.0
+m0113	op	215	>=	<	KILLED	0.2
+m0114	not	216	not 		KILLED	0.2
+m0115	name	216	and	or	KILLED	0.2
+m0116	op	216	!=	==	KILLED	0.2
+m0117	name	216	or	and	KILLED	0.2
+m0118	name	216	or	and	KILLED	0.2
+m0119	num	218	1	0	KILLED	0.2
+m0120	num	218	1	2	KILLED	0.2
+m0121	name	218	or	and	KILLED	0.2
+m0122	not	218	not 		KILLED	0.2
+m0123	not	219	not 		KILLED	0.2
+m0124	name	219	and	or	KILLED	3.7
+m0125	not	219	not 		KILLED	3.8
+m0126	name	222	or	and	KILLED	1.1
+m0127	name	223	or	and	KILLED	6.8
+m0128	name	223	or	and	KILLED	7.0
+m0129	in	229	in	not in	KILLED	0.2
+m0130	op	237	!=	==	KILLED	0.2
+m0131	notin	238	not in	in	KILLED	0.3
+m0132	op	247	==	!=	KILLED	0.2
+m0133	name	247	and	or	KILLED	9.4
+m0134	op	247	==	!=	KILLED	0.2
+m0135	name	247	and	or	KILLED	9.3
+m0136	name	247	or	and	KILLED	0.2
+m0137	op	247	==	!=	KILLED	0.2
+m0138	op	251	==	!=	KILLED	0.2
+m0139	in	258	in	not in	KILLED	0.2
+m0140	op	260	==	!=	KILLED	0.2
+m0141	name	260	and	or	KILLED	1.9
+m0142	op	260	==	!=	KILLED	0.2
+m0143	name	260	and	or	KILLED	1.9
+m0144	op	260	==	!=	KILLED	0.2
+m0145	name	261	and	or	KILLED	1.9
+m0146	op	261	==	!=	KILLED	0.2
+m0147	op	262	==	!=	KILLED	0.2
+m0148	notin	262	not in	in	KILLED	0.2
+m0149	op	265	==	!=	KILLED	0.2
+m0150	op	273	==	!=	KILLED	0.2
+m0151	name	273	and	or	KILLED	2.0
+m0152	op	273	==	!=	KILLED	0.2
+m0153	num	273	10	9	KILLED	0.2
+m0154	num	273	10	11	KILLED	0.2
+m0155	name	273	and	or	KILLED	2.1
+m0156	name	273	or	and	KILLED	0.2
+m0157	op	273	==	!=	KILLED	0.2
+m0158	num	273	100	99	KILLED	0.2
+m0159	num	273	100	101	KILLED	0.2
+m0160	op	274	==	!=	KILLED	0.2
+m0161	op	275	+	-	KILLED	0.2
+m0162	op	275	==	!=	KILLED	0.3
+m0163	name	275	and	or	KILLED	2.2
+m0164	op	275	==	!=	KILLED	0.2
+m0165	op	278	==	!=	KILLED	0.2
+m0166	op	279	==	!=	KILLED	0.3
+m0167	num	279	10	9	KILLED	0.2
+m0168	num	279	10	11	KILLED	0.2
+m0169	op	280	==	!=	KILLED	0.3
+m0170	op	282	==	!=	KILLED	0.3
+m0171	num	282	0	1	KILLED	0.3
+m0172	name	282	and	or	KILLED	0.4
+m0173	op	282	>=	>	KILLED	4.1
+m0174	op	282	>=	<	KILLED	0.3
+m0175	num	282	50	49	KILLED	0.4
+m0176	num	282	50	51	KILLED	4.1
+m0177	name	282	and	or	KILLED	0.4
+m0178	op	282	==	!=	KILLED	0.2
+m0179	num	282	10	9	KILLED	0.2
+m0180	num	282	10	11	KILLED	0.2
+m0181	not	283	not 		KILLED	2.2
+m0182	name	291	or	and	KILLED	0.2
+m0183	op	291	==	!=	KILLED	0.2
+m0184	num	291	100	99	KILLED	0.2
+m0185	num	291	100	101	KILLED	0.2
+m0186	op	292	==	!=	KILLED	0.2
+m0187	op	299	==	!=	KILLED	0.2
+m0188	num	300	0	1	KILLED	0.2
+m0189	num	300	0	1	KILLED	0.2
+m0190	num	300	0	1	KILLED	3.8
+m0191	op	302	==	!=	KILLED	0.2
+m0192	name	302	and	or	KILLED	4.7
+m0193	in	302	in	not in	KILLED	0.2
+m0194	op	304	+=	-=	KILLED	0.2
+m0195	op	305	+=	-=	KILLED	0.3
+m0196	num	305	1	0	KILLED	0.3
+m0197	num	305	1	2	KILLED	0.3
+m0198	op	306	+=	-=	KILLED	5.9
+m0199	in	306	in	not in	KILLED	3.8
+m0200	name	306	or	and	KILLED	5.9
+m0201	op	307	==	!=	KILLED	0.3
+m0202	op	308	+=	-=	KILLED	1.4
+m0203	num	308	1	0	KILLED	1.4
+m0204	num	308	1	2	KILLED	1.4
+m0205	op	313	==	!=	KILLED	0.3
+m0206	name	313	or	and	KILLED	0.3
+m0207	op	313	==	!=	KILLED	5.0
+m0208	op	313	*	/	KILLED	5.1
+m0209	num	313	3	2	KILLED	5.1
+m0210	num	313	3	4	KILLED	5.0
+m0211	op	313	//	/	SURVIVED	10.1
+m0212	num	313	2	1	KILLED	5.0
+m0213	num	313	2	3	KILLED	4.9
+m0214	op	314	==	!=	KILLED	1.5
+m0215	op	321	==	!=	KILLED	0.3
+m0216	name	321	and	or	KILLED	2.7
+m0217	name	321	or	and	KILLED	0.2
+m0218	op	321	==	!=	KILLED	0.2
+m0219	num	321	500	499	KILLED	0.3
+m0220	num	321	500	501	KILLED	0.3
+m0221	in	328	in	not in	KILLED	0.2
+m0222	name	328	and	or	KILLED	2.9
+m0223	op	328	==	!=	KILLED	0.2
+m0224	num	329	500	499	KILLED	0.3
+m0225	num	329	500	501	KILLED	0.3
+m0226	op	331	==	!=	KILLED	0.3
+m0227	name	331	or	and	KILLED	0.3
+m0228	op	331	==	!=	KILLED	6.4
+m0229	name	332	False	True	KILLED	5.9
+m0230	op	339	>=	>	KILLED	1.6
+m0231	op	339	>=	<	KILLED	1.6
+m0232	num	339	1	0	KILLED	1.5
+m0233	num	339	1	2	KILLED	1.5
+m0234	num	344	10	9	KILLED	1.5
+m0235	num	344	10	11	KILLED	1.5
+m0236	op	344	>=	>	SURVIVED	10.1
+m0237	op	344	>=	<	KILLED	1.5
+m0238	num	344	1	0	KILLED	1.5
+m0239	num	344	1	2	KILLED	1.5
+m0240	num	344	100	99	KILLED	1.6
+m0241	num	344	100	101	KILLED	1.6
+m0242	op	345	*	/	KILLED	1.6
+m0243	op	345	-	+	KILLED	1.6
+m0244	op	345	/	*	KILLED	1.6
+m0245	num	345	1	0	KILLED	1.5
+m0246	num	345	1	2	KILLED	1.6
+m0247	op	345	>=	>	KILLED	1.6
+m0248	op	345	>=	<	KILLED	1.6
+m0249	num	345	1	0	KILLED	1.6
+m0250	num	345	1	2	KILLED	1.6
+m0251	num	345	2	1	KILLED	1.5
+m0252	num	345	2	3	KILLED	1.5
+m0253	num	350	1000	999	KILLED	1.5
+m0254	num	350	1000	1001	KILLED	1.5
+m0255	op	350	*	/	KILLED	1.5
+m0256	num	350	1	0	KILLED	1.5
+m0257	num	350	1	2	KILLED	1.5
+m0258	op	350	-	+	KILLED	1.7
+m0259	num	350	1	0	KILLED	1.7
+m0260	num	350	1	2	KILLED	1.7
+m0261	op	350	/	*	KILLED	1.6
+m0262	op	350	/	*	KILLED	1.6
+m0263	num	350	10	9	KILLED	1.6
+m0264	num	350	10	11	KILLED	1.6
+m0265	notin	364	not in	in	KILLED	0.2
+m0266	not	375	not 		KILLED	0.1
+m0267	op	375	<=	<	SURVIVED	10.0
+m0268	op	375	<=	>	KILLED	0.1
+m0269	in	376	in	not in	KILLED	0.2
+m0270	op	377	==	!=	KILLED	1.2
+m0271	name	377	and	or	KILLED	0.2
+m0272	not	377	not 		KILLED	0.2
+m0273	name	377	and	or	KILLED	1.2
+m0274	op	377	==	!=	KILLED	1.2
+m0275	notin	378	not in	in	KILLED	0.2
+m0276	name	379	or	and	KILLED	0.2
+m0277	not	379	not 		KILLED	0.2
+m0278	name	380	and	or	KILLED	0.3
+m0279	notin	380	not in	in	KILLED	0.3
+m0280	name	381	and	or	KILLED	0.2
+m0281	notin	381	not in	in	KILLED	0.2
+m0282	op	382	-	+	KILLED	0.2
+m0283	op	382	-	+	KILLED	0.2
+m0284	op	382	-	+	KILLED	0.2
+m0285	op	382	-	+	KILLED	0.2
+m0286	op	387	+	-	KILLED	0.2
+m0287	op	387	+	-	KILLED	0.2
+m0288	in	387	in	not in	KILLED	3.9
+m0289	in	390	in	not in	KILLED	0.2
+m0290	name	392	True	False	KILLED	5.7
+m0291	name	392	and	or	KILLED	5.8
+m0292	op	392	==	!=	KILLED	5.7
+m0293	num	392	10	9	KILLED	5.8
+m0294	num	392	10	11	KILLED	5.6
+m0295	num	399	0	1	KILLED	0.2
+m0296	in	400	in	not in	KILLED	0.3
+m0297	num	403	0	1	KILLED	1.3
+m0298	num	403	1	0	KILLED	7.4
+m0299	num	403	1	2	KILLED	7.3
+m0300	op	404	+	-	KILLED	0.2
+m0301	op	409	-	+	KILLED	0.2
+m0302	op	409	<=	<	SURVIVED	10.2
+m0303	op	409	<=	>	KILLED	0.2
+m0304	op	413	+	-	SURVIVED	10.2
+m0305	op	413	+	-	SURVIVED	10.1
+m0306	op	415	+	-	KILLED	1.2
+m0307	op	415	+	-	KILLED	1.2
+m0308	in	416	in	not in	KILLED	2.1
+m0309	name	416	and	or	SURVIVED	10.0
+m0310	not	416	not 		KILLED	2.1
+m0311	name	425	and	or	KILLED	0.2
+m0312	in	425	in	not in	KILLED	0.2
+m0313	op	425	+	-	KILLED	0.2
+m0314	in	426	in	not in	KILLED	0.2
+m0315	in	426	in	not in	KILLED	0.2
+m0316	op	427	==	!=	KILLED	0.2
+m0317	num	428	500	499	KILLED	0.2
+m0318	num	428	500	501	KILLED	0.2
+m0319	op	428	==	!=	KILLED	0.2
+m0320	num	428	100	99	KILLED	0.2
+m0321	num	428	100	101	KILLED	0.2
+m0322	not	430	not 		KILLED	0.2
+m0323	notin	433	not in	in	KILLED	0.2
+m0324	name	434	or	and	KILLED	0.3
+m0325	not	434	not 		KILLED	0.3
+m0326	op	435	+	-	KILLED	0.2
+m0327	op	435	==	!=	KILLED	3.8
+m0328	in	438	in	not in	KILLED	0.2
+m0329	op	441	==	!=	KILLED	0.8
+m0330	in	443	in	not in	KILLED	3.7
+m0331	op	444	==	!=	KILLED	3.9
+m0332	num	444	6	5	KILLED	3.8
+m0333	num	444	6	7	KILLED	3.9
+m0334	in	451	in	not in	KILLED	0.3
+m0335	in	452	in	not in	KILLED	0.3
+m0336	op	455	+	-	KILLED	0.2
+m0337	name	455	or	and	KILLED	0.3
+m0338	op	455	+	-	KILLED	0.2
+m0339	notin	456	not in	in	KILLED	0.3
+m0340	op	458	+	-	KILLED	0.2
+m0341	op	459	+	-	KILLED	0.2
+m0342	op	460	+	-	KILLED	0.2
+m0343	name	460	or	and	KILLED	4.1
+m0344	name	465	or	and	KILLED	3.9
+m0345	op	468	==	!=	KILLED	4.2
+m0346	op	468	!=	==	KILLED	4.1
+m0347	op	469	+	-	KILLED	0.3
+m0348	name	469	or	and	KILLED	4.1
+m0349	op	471	+	-	KILLED	0.3
+m0350	op	471	==	!=	KILLED	0.2
+m0351	name	472	or	and	KILLED	3.8
+m0352	name	472	or	and	KILLED	1.3
+m0353	notin	472	not in	in	KILLED	0.3
+m0354	name	473	and	or	KILLED	3.8
+m0355	notin	473	not in	in	KILLED	3.9
+m0356	op	475	==	!=	KILLED	0.3
+m0357	num	476	0	1	KILLED	0.2
+m0358	op	476	+	-	KILLED	0.2
+m0359	name	476	or	and	KILLED	3.9
+m0360	op	477	==	!=	KILLED	0.3
+m0361	op	478	==	!=	KILLED	0.9
+m0362	num	479	1	0	KILLED	0.2
+m0363	num	479	1	2	KILLED	0.3
+m0364	op	479	+	-	KILLED	0.2
+m0365	name	479	or	and	KILLED	3.9
+m0366	in	483	in	not in	KILLED	0.4
+m0367	in	492	in	not in	KILLED	1.4
+m0368	name	501	and	or	KILLED	0.3
+m0369	in	501	in	not in	KILLED	0.4
+m0370	op	501	+	-	KILLED	0.3
+m0371	not	503	not 		KILLED	0.3
+m0372	name	505	and	or	KILLED	0.5
+m0373	op	505	==	!=	KILLED	0.5
+m0374	op	507	+	-	KILLED	0.3
+m0375	notin	508	not in	in	KILLED	0.6
+m0376	op	509	+	-	KILLED	0.3
+m0377	name	509	or	and	KILLED	4.0
+m0378	name	513	or	and	KILLED	1.1
+m0379	name	513	and	or	KILLED	0.4
+m0380	op	515	+	-	KILLED	0.3
+m0381	op	523	>	>=	KILLED	1.2
+m0382	op	523	>	<	KILLED	1.1
+m0383	num	523	0	1	KILLED	7.4
+m0384	not	524	not 		KILLED	6.7
+m0385	op	529	+	-	KILLED	0.4
+m0386	notin	531	not in	in	KILLED	0.3
+m0387	not	533	not 		KILLED	0.3
+m0388	op	539	<=	<	KILLED	4.2
+m0389	op	539	<=	>	KILLED	4.1
+m0390	not	540	not 		KILLED	4.1
+m0391	name	540	or	and	KILLED	4.1
+m0392	in	550	in	not in	KILLED	4.9
+m0393	name	550	or	and	KILLED	0.9
+m0394	num	553	1	0	KILLED	0.3
+m0395	num	553	1	2	KILLED	0.3
+m0396	in	555	in	not in	KILLED	0.3
+m0397	op	556	>	>=	KILLED	4.1
+m0398	op	556	>	<	KILLED	7.3
+m0399	num	556	1	0	KILLED	4.1
+m0400	num	556	1	2	KILLED	7.3
+m0401	not	557	not 		KILLED	4.1
+m0402	op	557	+	-	KILLED	7.3
+m0403	name	560	and	or	KILLED	4.0
+m0404	name	560	and	or	KILLED	3.9
+m0405	op	560	<	<=	KILLED	7.3
+m0406	op	560	<	>	KILLED	3.9
+m0407	op	566	+	-	KILLED	0.3
+m0408	op	571	==	!=	KILLED	0.9
+m0409	name	571	or	and	KILLED	0.9
+m0410	op	571	==	!=	KILLED	0.9
+m0411	name	571	and	or	KILLED	0.9
+m0412	op	571	==	!=	KILLED	0.9
+m0413	name	571	and	or	KILLED	0.9
+m0414	op	571	==	!=	KILLED	4.7
+m0415	op	572	+	-	KILLED	0.3
+m0416	in	578	in	not in	KILLED	4.7
+m0417	name	578	and	or	KILLED	4.7
+m0418	op	578	==	!=	KILLED	0.9
+m0419	name	578	and	or	KILLED	4.7
+m0420	notin	578	not in	in	KILLED	0.9
+m0421	op	580	==	!=	KILLED	0.9
+m0422	name	580	and	or	KILLED	4.7
+m0423	op	580	==	!=	KILLED	0.9
+m0424	name	580	and	or	KILLED	4.7
+m0425	in	580	in	not in	KILLED	1.0
+m0426	in	582	in	not in	KILLED	0.9
+m0427	name	582	and	or	KILLED	0.7
+m0428	op	582	==	!=	KILLED	0.9
+m0429	name	582	and	or	KILLED	0.7
+m0430	name	582	and	or	KILLED	0.7
+m0431	op	582	!=	==	KILLED	0.7
+m0432	in	584	in	not in	KILLED	0.3
+m0433	name	584	and	or	KILLED	0.7
+m0434	in	584	in	not in	KILLED	0.7
+m0435	name	584	and	or	KILLED	0.7
+m0436	op	584	!=	==	KILLED	0.3
+m0437	op	586	+	-	KILLED	0.3
+m0438	not	587	not 		KILLED	0.9
+m0439	op	589	+	-	KILLED	0.3
+m0440	op	590	==	!=	KILLED	4.1
+m0441	op	592	+	-	KILLED	0.3
+m0442	op	594	!=	==	KILLED	4.1
+m0443	op	595	+	-	KILLED	0.3
+m0444	op	595	==	!=	KILLED	4.1
+m0445	op	596	+	-	KILLED	0.3
+m0446	op	598	==	!=	KILLED	4.1
+m0447	num	599	400	399	SURVIVED	10.4
+m0448	num	599	400	401	SURVIVED	10.3
+m0449	notin	606	not in	in	KILLED	0.3
+m0450	op	611	+	-	KILLED	0.3
+m0451	op	612	<	<=	KILLED	5.3
+m0452	op	612	<	>	KILLED	5.5
+m0453	num	612	459	458	KILLED	5.5
+m0454	num	612	459	460	KILLED	5.4
+m0455	op	612	==	!=	KILLED	5.1
+m0456	num	612	100	99	KILLED	5.6
+m0457	num	612	100	101	KILLED	5.0
+m0458	op	613	==	!=	KILLED	5.5
+m0459	op	614	+	-	KILLED	5.4
+m0460	op	614	==	!=	KILLED	5.5
+m0461	name	615	and	or	KILLED	0.3
+m0462	in	615	in	not in	KILLED	5.8
+m0463	num	616	0	1	KILLED	0.3
+m0464	num	616	600	599	SURVIVED	10.2
+m0465	num	616	600	601	SURVIVED	10.2
+m0466	op	618	==	!=	KILLED	3.4
+m0467	in	619	in	not in	KILLED	0.8
+m0468	name	619	and	or	KILLED	3.7
+m0469	op	619	<	<=	KILLED	3.7
+m0470	op	619	<	>	KILLED	3.4
+m0471	num	619	50	49	KILLED	3.4
+m0472	num	619	50	51	KILLED	3.7
+m0473	op	622	+	-	KILLED	0.8
+m0474	op	622	+	-	KILLED	0.8
+m0475	op	622	>=	>	KILLED	3.5
+m0476	op	622	>=	<	KILLED	3.4
+m0477	num	622	50	49	KILLED	3.4
+m0478	num	622	50	51	KILLED	3.5
+m0479	in	623	in	not in	KILLED	0.8
+m0480	name	623	and	or	KILLED	5.8
+m0481	not	623	not 		KILLED	5.8
+m0482	notin	627	not in	in	KILLED	3.4
+m0483	name	627	or	and	KILLED	3.6
+m0484	op	627	>=	>	KILLED	3.6
+m0485	op	627	>=	<	KILLED	3.3
+m0486	num	627	50	49	KILLED	3.3
+m0487	num	627	50	51	KILLED	3.6
+m0488	in	629	in	not in	KILLED	0.7
+m0489	name	630	and	or	KILLED	4.8
+m0490	not	630	not 		KILLED	0.7
+m0491	not	632	not 		KILLED	4.0
+m0492	not	642	not 		KILLED	0.4
+m0493	op	647	<	<=	KILLED	5.2
+m0494	op	647	<	>	KILLED	5.0
+m0495	num	647	100	99	KILLED	5.1
+m0496	num	647	100	101	KILLED	5.2
+m0497	num	650	0	1	KILLED	7.5
+m0498	num	650	600	599	SURVIVED	10.4
+m0499	num	650	600	601	SURVIVED	10.1
+m0500	name	652	and	or	KILLED	4.5
+m0501	op	652	==	!=	KILLED	4.0
+m0502	name	652	or	and	KILLED	4.0
+m0503	op	654	-	+	KILLED	4.0
+m0504	op	656	-	+	KILLED	0.3
+m0505	in	656	in	not in	KILLED	4.4
+m0506	op	659	<	<=	KILLED	6.4
+m0507	op	659	<	>	KILLED	5.2
+m0508	num	659	459	458	KILLED	6.6
+m0509	num	659	459	460	KILLED	6.4
+m0510	num	662	0	1	KILLED	7.3
+m0511	num	662	600	599	SURVIVED	10.0
+m0512	num	662	600	601	SURVIVED	9.8
+m0513	name	663	and	or	KILLED	3.8
+m0514	op	663	==	!=	KILLED	3.8
+m0515	name	665	and	or	KILLED	1.1
+m0516	not	665	not 		KILLED	1.2
+m0517	notin	667	not in	in	KILLED	1.5
+m0518	op	675	==	!=	KILLED	0.6
+m0519	num	677	0	1	KILLED	0.3
+m0520	op	677	+	-	KILLED	0.3
+m0521	num	677	1	0	KILLED	7.0
+m0522	num	677	1	2	KILLED	0.3
+m0523	num	677	1	0	KILLED	4.5
+m0524	num	677	1	2	KILLED	0.3
+m0525	not	680	not 		KILLED	3.9
+m0526	name	680	and	or	KILLED	3.9
+m0527	not	680	not 		KILLED	5.8
+m0528	not	691	not 		KILLED	3.9
+m0529	not	698	not 		KILLED	0.3
+m0530	op	700	+	-	KILLED	0.3
+m0531	not	701	not 		KILLED	0.3
+m0532	name	702	True	False	KILLED	6.0
+m0533	op	704	+	-	KILLED	0.3
+m0534	num	709	1	0	SURVIVED	9.9
+m0535	num	709	1	2	SURVIVED	9.8
+m0536	name	709	False	True	SURVIVED	9.9
+m0537	op	712	+	-	KILLED	0.3
+m0538	op	732	+	-	KILLED	0.3
+m0539	op	732	+	-	KILLED	0.3
+m0540	op	735	==	!=	KILLED	0.1
+m0541	drop_need	105	need(a == b, f"{what}: the two calculations differ, {a!r} an	pass	KILLED	1.9
+m0542	drop_need	119	need(text in ("True", "False"), f"{where}: {text!r} is neith	pass	KILLED	1.8
+m0543	drop_need	128	need(js["repeats"] == 20, f"{folder}: {js['repeats']} repeti	pass	KILLED	1.9
+m0544	drop_need	157	need(key == [(r["case_id"], r["proc"]) for r in m] and len(s	pass	KILLED	2.0
+m0545	drop_need	158	need(len({r["case_id"] for r in i}) == 120, f"{folder}: not 	pass	KILLED	2.9
+m0546	drop_need	163	need([p[0] for p in part] == list("EIM"), f"{folder}/compare	pass	KILLED	3.0
+m0547	drop_need	164	need("byte-identical to results/detections.csv: True" in par	pass	KILLED	3.0
+m0548	drop_agree	169	agree(f"{folder}, labels with the same outcome", (same, len(	pass	KILLED	8.4
+m0549	drop_need	178	need(meta["finished"], f"{folder}: the run did not end")	pass	KILLED	2.0
+m0550	drop_need	179	need(meta["seed"] == SEED, f"{folder}: seed {meta['seed']}, 	pass	KILLED	9.5
+m0551	drop_need	180	need(rehearsal or meta["serial"] is False, f"{folder}: \"ser	pass	KILLED	9.5
+m0552	drop_need	181	need(meta["server_version"].startswith("PostgreSQL 16.9 "), 	pass	KILLED	9.5
+m0553	drop_need	182	need(rehearsal or meta["connection"]["port"] == "5441", f"{f	pass	KILLED	9.5
+m0554	drop_need	190	need(abs(min(e0, e1) - max(s0, s1) - overlap) < 0.0021, f"{w	pass	KILLED	8.5
+m0555	drop_need	191	need(not serial or overlap < 0, f"{where}: two calls overlap	pass	KILLED	3.2
+m0556	drop_need	205	need([int(r["trial"]) for r in rows] == list(range(len(rows)	pass	KILLED	8.6
+m0557	drop_need	247	need(p["protocol"] == protocol and p["pause"] == pause and (	pass	KILLED	9.4
+m0558	drop_need	251	need(len(set(names)) == len(names), f"{folder}: a case appea	pass	KILLED	1.7
+m0559	drop_agree	253	agree(f"{folder}, cases", names, list(per_case))	pass	KILLED	1.8
+m0560	drop_agree	254	agree(f"{folder}, cases asked for", p["cases"], names)	pass	KILLED	1.9
+m0561	drop_need	273	need(p["pause"] == PAUSE and p["hold_trials"] == 10 and (reh	pass	KILLED	2.1
+m0562	drop_need	275	need(len(live) + len(held) == len(rows) and {r["case"] for r	pass	KILLED	2.1
+m0563	drop_need	278	need(raw["trials"] == p["trials"], f"{folder}: {raw['trials'	pass	KILLED	1.7
+m0564	drop_need	279	need([int(r["trial"]) for r in held] == list(range(10)), f"{	pass	KILLED	2.3
+m0565	drop_agree	281	agree(f"{folder}, waits", summary["hold_waits"], waits)	pass	KILLED	9.4
+m0566	drop_need	291	need(rehearsal or trials == 100, f"{folder}: {trials} trials	pass	KILLED	2.4
+m0567	drop_need	292	need([(s["first"], s["second"]) for s in summary] == [("NEWO	pass	KILLED	2.5
+m0568	drop_agree	295	agree(f"{folder}, directions", [f"{s['first']}_{s['second']}	pass	KILLED	2.6
+m0569	drop_need	321	need(p["min_overlap_ms"] == MIN_OVERLAP and (rehearsal or (p	pass	KILLED	2.8
+m0570	drop_agree	324	agree(f"{folder}, pairs", names, list(per_case))	pass	KILLED	2.8
+m0571	drop_agree	325	agree(f"{folder}, pairs asked for", p["pairs"].replace("/", 	pass	KILLED	2.8
+m0572	drop_need	375	need(not {"m1_modes", "m1_modes_EI"} <= have, "both m1_modes	pass	KILLED	0.2
+m0573	drop_need	379	need(partial or not gone, f"missing folders: {gone} (--parti	pass	KILLED	9.4
+m0574	drop_need	701	need(not set(values) & set(rep.missing), f"defined and undef	pass	KILLED	1.5
+m0575	drop_need	132	need(sorted(got.elements()) == want,\n             f"{folder	pass	KILLED	8.1
+m0576	drop_agree	142	agree(f"{where}, answer", cell, "W" if r["cycles"] or r["swa	pass	KILLED	8.3
+m0577	drop_agree	143	agree(f"{where}, columns warned and deferred_only", cell,\n 	pass	KILLED	2.0
+m0578	drop_need	146	need(len(times) == len(x["time_ms_all"]) == 20, f"{where}: n	pass	KILLED	2.1
+m0579	drop_need	147	need(abs(statistics.median(times) - x["time_ms_median"]) <= 	pass	KILLED	10.1
+m0580	drop_need	176	need(os.path.exists(os.path.join(folder, f)), f"{folder}: {f	pass	KILLED	9.8
+m0581	drop_agree	195	agree(f"{where}, {name}", value, flag(r[name], where))	pass	KILLED	8.0
+m0582	drop_need	208	need((r["first"], r["second"]) == CALLS[case] and int(r["blo	pass	KILLED	8.6
+m0583	drop_agree	217	agree(f"{at}, valid", valid, flag(r["valid"], at))	pass	KILLED	1.8
+m0584	drop_need	258	need(c in CASES, f"{folder}: unknown case {c}")	pass	KILLED	3.1
+m0585	drop_need	260	need(s["protocol"] == protocol and s["pause_s"] == pause and	pass	KILLED	1.9
+m0586	drop_need	262	need(s["one_transaction"] == (c not in ("h1", "n5")), f"{whe	pass	KILLED	1.9
+m0587	drop_need	265	need(raw["trials"] == p["trials"], f"{where}: {raw['trials']	pass	KILLED	1.7
+m0588	drop_agree	284	agree(f"{folder}, verdict", summary["counting_method_works"]	pass	KILLED	2.3
+m0589	drop_need	299	need([int(r["trial"]) for r in mine] == list(range(len(mine)	pass	KILLED	2.6
+m0590	drop_agree	312	agree(f"{where}, waits", s["waits"], raw["waits"])	pass	KILLED	9.2
+m0591	drop_need	313	need(raw["valid"] == trials or raw["trials"] == trials * 3 /	pass	KILLED	5.2
+m0592	drop_need	328	need(c in PAIRS and {r["protocol"] for r in per_case[c]} == 	pass	KILLED	3.0
+m0593	drop_need	331	need(raw["valid"] == p["trials"] or raw["trials"] == p["limi	pass	KILLED	6.5
+m0594	drop_need	364	need(name not in self.values, f"the name {name} is given twi	pass	KILLED	1.5
+m0595	drop_need	392	need(x["complete"] is True and x["foreign_keys"] == 10, "m3_	pass	KILLED	5.5
+m0596	drop_need	430	need(not twice, f"{f}: {twice} appear in two folders")	pass	KILLED	8.1
+m0597	drop_need	434	need(partial or not lost, f"{kind} trials: cases {lost} are 	pass	KILLED	3.6
+m0598	drop_need	503	need(not set(got) & set(pairs), f"{f}: {sorted(set(got) & se	pass	KILLED	1.1
+m0599	drop_need	538	need(when.tzinfo is not None, f"--commit-date {commit}: no t	pass	KILLED	3.9
+m0600	drop_need	540	need(not late or rehearsal, f"{late} started before the comm	pass	KILLED	3.9
+m0601	drop_need	698	need(not os.path.exists(f), f"{f} exists; results are never 	pass	KILLED	5.8
+m0602	drop_need	140	need((source["kind"], source["first"], source["second"]) == 	pass	KILLED	2.0
+m0603	drop_agree	230	agree(f"{where}, {k}", summary[k], raw[k])	pass	KILLED	8.7
+m0604	drop_need	238	need(r["case"] not in out, f"{where}: {r['case']} appears tw	pass	KILLED	1.8
+m0605	drop_agree	303	agree(f"{where}, trial {r['trial']}, valid", valid, flag(r["	pass	KILLED	2.6
+m0606	drop_need	409	need(abs(a - b) <= 0.0011, f"time.{m}: the two calculations 	pass	SURVIVED	9.3
+m0607	drop_need	211	need(abs(float(r[f"delay{k}_ms"]) - rng.uniform(0, 0.020) * 	pass	KILLED	8.0

@@ -1,0 +1,1002 @@
+{
+ "rehearsal": false,
+ "undefined": {},
+ "numbers": [
+  {
+   "name": "has.M",
+   "value": "1",
+   "source": "m1_modes",
+   "key": "folder"
+  },
+  {
+   "name": "cell.p2.E",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p2.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p2.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p7.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p7.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p7.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p14.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p14.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p14.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p15.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p15.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.p15.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.h1.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.h1.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.h1.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n1.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n1.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n1.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n2.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n2.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n2.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n3.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n3.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n3.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n4.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n4.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n4.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n5.E",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n5.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n5.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n6.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n6.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.n6.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_NEWORD.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_NEWORD.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_NEWORD.M",
+   "value": "D",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_DELIVERY.E",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_DELIVERY.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_DELIVERY.M",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_PAYMENT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_PAYMENT.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_PAYMENT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_OSTAT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_OSTAT.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_OSTAT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_SLEV.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_SLEV.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.NEWORD_SLEV.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_DELIVERY.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_DELIVERY.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_DELIVERY.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_PAYMENT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_PAYMENT.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_PAYMENT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_OSTAT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_OSTAT.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_OSTAT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_SLEV.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_SLEV.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.DELIVERY_SLEV.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_PAYMENT.E",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_PAYMENT.I",
+   "value": "W",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_PAYMENT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_OSTAT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_OSTAT.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_OSTAT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_SLEV.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_SLEV.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.PAYMENT_SLEV.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_OSTAT.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_OSTAT.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_OSTAT.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_SLEV.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_SLEV.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.OSTAT_SLEV.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.SLEV_SLEV.E",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.SLEV_SLEV.I",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "cell.SLEV_SLEV.M",
+   "value": "--",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned, deferred_only"
+  },
+  {
+   "name": "time.E",
+   "value": "28.4",
+   "source": "m1_modes/ablation_kst.json",
+   "key": "time_ms_median, median over 26 pairs"
+  },
+  {
+   "name": "time.I",
+   "value": "28.3",
+   "source": "m1_modes/ablation_kst.json",
+   "key": "time_ms_median, median over 26 pairs"
+  },
+  {
+   "name": "time.M",
+   "value": "35.7",
+   "source": "m1_modes/ablation_kst.json",
+   "key": "time_ms_median, median over 26 pairs"
+  },
+  {
+   "name": "time.max",
+   "value": "46.2",
+   "source": "m1_modes/ablation_kst.json",
+   "key": "time_ms_median, maximum"
+  },
+  {
+   "name": "old.M.same",
+   "value": "176",
+   "source": "m1_old_files/detections_M.csv",
+   "key": "outcome, compared with detections_I.csv"
+  },
+  {
+   "name": "old.labels",
+   "value": "176",
+   "source": "m1_old_files/detections_M.csv",
+   "key": "rows"
+  },
+  {
+   "name": "delayed.p2",
+   "value": "100",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.p2",
+   "value": "18",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.p2",
+   "value": "77",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.p7",
+   "value": "100",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.p7",
+   "value": "8",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.p7",
+   "value": "49",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.p14",
+   "value": "100",
+   "source": "m2_delayed_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.p14",
+   "value": "22",
+   "source": "m2_normal_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.p14",
+   "value": "72",
+   "source": "m2_normal_b/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.p15",
+   "value": "100",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.p15",
+   "value": "24",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.p15",
+   "value": "66",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.h1",
+   "value": "55",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.h1",
+   "value": "14",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.h1",
+   "value": "62",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n1",
+   "value": "0",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n1",
+   "value": "0",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n1",
+   "value": "73",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n2",
+   "value": "0",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n2",
+   "value": "0",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n2",
+   "value": "60",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n3",
+   "value": "0",
+   "source": "m2_delayed_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n3",
+   "value": "0",
+   "source": "m2_normal_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n3",
+   "value": "58",
+   "source": "m2_normal_b/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n4",
+   "value": "0",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n4",
+   "value": "0",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n4",
+   "value": "71",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n5",
+   "value": "0",
+   "source": "m2_delayed_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n5",
+   "value": "0",
+   "source": "m2_normal_a/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n5",
+   "value": "71",
+   "source": "m2_normal_a/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "delayed.n6",
+   "value": "0",
+   "source": "m2_delayed_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "normal.n6",
+   "value": "0",
+   "source": "m2_normal_b/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "overlap.n6",
+   "value": "59",
+   "source": "m2_normal_b/trials.csv",
+   "key": "overlap_ms >= 0.2"
+  },
+  {
+   "name": "overlap.ctl.min",
+   "value": "58",
+   "source": "m2_normal_a and m2_normal_b",
+   "key": "overlap_ms >= 0.2, smallest of the six controls"
+  },
+  {
+   "name": "overlap.ctl.max",
+   "value": "73",
+   "source": "m2_normal_a and m2_normal_b",
+   "key": "overlap_ms >= 0.2, largest of the six controls"
+  },
+  {
+   "name": "dead.total",
+   "value": "5",
+   "source": "m2_*/trials.csv",
+   "key": "cases with a deadlock: p2 p7 p14 p15 h1"
+  },
+  {
+   "name": "ctl.total",
+   "value": "6",
+   "source": "m2_*/trials.csv",
+   "key": "cases without a deadlock: n1 n2 n3 n4 n5 n6"
+  },
+  {
+   "name": "ctl.dead",
+   "value": "0",
+   "source": "m2_*/trials.csv",
+   "key": "controls with a deadlock: none"
+  },
+  {
+   "name": "add.dead",
+   "value": "3",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned in I and not in E: p7 p14 p15"
+  },
+  {
+   "name": "dead.E",
+   "value": "1",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: p2"
+  },
+  {
+   "name": "dead.I",
+   "value": "4",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: p2 p7 p14 p15"
+  },
+  {
+   "name": "dead.M",
+   "value": "5",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: p2 p7 p14 p15 h1"
+  },
+  {
+   "name": "defer.dead.M",
+   "value": "0",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "deferred_only: none"
+  },
+  {
+   "name": "add.ctl",
+   "value": "4",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned in I and not in E: n2 n3 n4 n6"
+  },
+  {
+   "name": "ctl.E",
+   "value": "1",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: n5"
+  },
+  {
+   "name": "ctl.I",
+   "value": "5",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: n2 n3 n4 n5 n6"
+  },
+  {
+   "name": "ctl.M",
+   "value": "1",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: n4"
+  },
+  {
+   "name": "defer.ctl.M",
+   "value": "0",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "deferred_only: none"
+  },
+  {
+   "name": "add.pair",
+   "value": "2",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned in I and not in E: NEWORD_PAYMENT DELIVERY_PAYMENT"
+  },
+  {
+   "name": "pair.E",
+   "value": "2",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: NEWORD_DELIVERY PAYMENT_PAYMENT"
+  },
+  {
+   "name": "pair.I",
+   "value": "4",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: NEWORD_DELIVERY NEWORD_PAYMENT DELIVERY_PAYMENT PAYMENT_PAYMENT"
+  },
+  {
+   "name": "pair.M",
+   "value": "1",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned: NEWORD_DELIVERY"
+  },
+  {
+   "name": "defer.pair.M",
+   "value": "1",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "deferred_only: NEWORD_NEWORD"
+  },
+  {
+   "name": "counter.hits",
+   "value": "100",
+   "source": "m3a_counter/trials.csv",
+   "key": "hit_counter, protocol handler"
+  },
+  {
+   "name": "counter.client",
+   "value": "0",
+   "source": "m3a_counter/trials.csv",
+   "key": "hit_client, protocol handler"
+  },
+  {
+   "name": "counter.ok",
+   "value": "1",
+   "source": "m3a_counter/trials.csv",
+   "key": "hits >= 50, client 0, waits 10"
+  },
+  {
+   "name": "counter.waits",
+   "value": "10",
+   "source": "m3a_counter/trials.csv",
+   "key": "state1 = 55P03, protocol hold"
+  },
+  {
+   "name": "hold.ND",
+   "value": "0",
+   "source": "m3b_hold/trials.csv",
+   "key": "state1 = 55P03"
+  },
+  {
+   "name": "holdvalid.ND",
+   "value": "100",
+   "source": "m3b_hold/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "hold.DN",
+   "value": "0",
+   "source": "m3b_hold/trials.csv",
+   "key": "state1 = 55P03"
+  },
+  {
+   "name": "holdvalid.DN",
+   "value": "100",
+   "source": "m3b_hold/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "hold.all",
+   "value": "0",
+   "source": "m3b_hold/trials.csv",
+   "key": "state1 = 55P03, both directions"
+  },
+  {
+   "name": "pairs.warned",
+   "value": "4",
+   "source": "m1_modes/ablation_kst.csv",
+   "key": "warned in any mode: NEWORD_DELIVERY NEWORD_PAYMENT DELIVERY_PAYMENT PAYMENT_PAYMENT"
+  },
+  {
+   "name": "pairs.notrun",
+   "value": "0",
+   "source": "m3c_*",
+   "key": "warned and not run: none"
+  },
+  {
+   "name": "pairs.run",
+   "value": "4",
+   "source": "m3c_*/trials.csv",
+   "key": "pairs: NEWORD_DELIVERY NEWORD_PAYMENT DELIVERY_PAYMENT PAYMENT_PAYMENT"
+  },
+  {
+   "name": "pairvalid.NEWORD_DELIVERY",
+   "value": "500",
+   "source": "m3c_neword_delivery/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "pairtrials.NEWORD_DELIVERY",
+   "value": "502",
+   "source": "m3c_neword_delivery/trials.csv",
+   "key": "rows"
+  },
+  {
+   "name": "pairdead.NEWORD_DELIVERY",
+   "value": "0",
+   "source": "m3c_neword_delivery/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "pairvalid.NEWORD_PAYMENT",
+   "value": "500",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "pairtrials.NEWORD_PAYMENT",
+   "value": "519",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "rows"
+  },
+  {
+   "name": "pairdead.NEWORD_PAYMENT",
+   "value": "0",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "pairvalid.DELIVERY_PAYMENT",
+   "value": "500",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "pairtrials.DELIVERY_PAYMENT",
+   "value": "508",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "rows"
+  },
+  {
+   "name": "pairdead.DELIVERY_PAYMENT",
+   "value": "0",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "pairvalid.PAYMENT_PAYMENT",
+   "value": "500",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "valid"
+  },
+  {
+   "name": "pairtrials.PAYMENT_PAYMENT",
+   "value": "519",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "rows"
+  },
+  {
+   "name": "pairdead.PAYMENT_PAYMENT",
+   "value": "0",
+   "source": "m3c_other_pairs/trials.csv",
+   "key": "hit"
+  },
+  {
+   "name": "pairs.dead",
+   "value": "0",
+   "source": "m3c_*/trials.csv",
+   "key": "pairs with a hit"
+  },
+  {
+   "name": "pairs.validmin",
+   "value": "500",
+   "source": "m3c_*/trials.csv",
+   "key": "smallest number of valid trials"
+  },
+  {
+   "name": "pairs.excl",
+   "value": "1",
+   "source": "m3c_*/trials.csv",
+   "key": "1 - 0.01^(1/n) in percent, smallest n of a pair without a deadlock"
+  },
+  {
+   "name": "commit.date",
+   "value": "20 December 2026",
+   "source": "git log of the repository",
+   "key": "given on the command line: 2026-12-20T15:45:12+07:00"
+  }
+ ]
+}

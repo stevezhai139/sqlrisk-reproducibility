@@ -1,13 +1,16 @@
 # Preregistration — benchmark v1 and PostgreSQL oracle
 
 **About this file.** This is an English translation of the project's preregistration, with
-personal names removed for double-blind review. The original was written in Thai and committed
-to the project's private version history on **13 August 2026, 12:45 (UTC+7)**, before the first
-oracle run of the same day; its first amendment was committed on **1 September 2026, 13:43
-(UTC+7)**. A second amendment is in `PREREGISTRATION_AMENDMENT_2.md`. The translation keeps the original structure and content, including plans that were
-not carried out. The section "Deviations from this preregistration" at the end was written on
-2 October 2026 (item 10 added on 8 October 2026), after the run of record, and lists where the reported study departs from the
-plan. Citations marked TO-VERIFY were unverified at the time of writing and are kept as written.
+personal names removed for the double-blind review; `README.md` says who the lead author is. The
+original was written in Thai and committed to the project's private version history on **13
+August 2026, 12:45 (UTC+7)**, before the first oracle run of the same day; its first amendment
+was committed on **1 September 2026, 13:43 (UTC+7)**. A second amendment is in
+`PREREGISTRATION_AMENDMENT_2.md`. The translation keeps the original structure and content,
+including plans that were not carried out. The section "Deviations from this preregistration" at
+the end was written on 2 October 2026, after the run of record, and lists where the reported
+study departs from the plan; items 10 to 16 were added later and carry their dates, and items 2,
+5, 10 and 11 were corrected or extended on 22 December 2026. Citations marked TO-VERIFY were
+unverified at the time of writing and are kept as written.
 
 Original heading: "benchmark v1 + PG oracle (v2 — decisions D1–D4 entered 13 August 2026; locked
 once the lead author has read this version through)".
@@ -145,7 +148,7 @@ uses a fresh odd/even pair, never reused across trials. Criterion: confirmed iff
 
 ---
 
-## Deviations from this preregistration (recorded 2 October 2026; item 10 added 8 October 2026)
+## Deviations from this preregistration (recorded 2 October 2026; items 10 to 16 added later)
 
 Written after the run of record (1 September 2026). These are departures from the plan above
 that were not recorded as dated amendments at the time they were made.
@@ -158,9 +161,16 @@ that were not recorded as dated amendments at the time they were made.
    (six control procedures per variant, 48 checks), not a safe twin for every base scenario and
    not a pool of 30–50 procedures. The move from
    wave 1 to this design was not recorded as an amendment.
-2. **Cases added after the preregistration.** The trigger-swap case (p15) was added on
-   13 August 2026, about three hours after the preregistration was committed, without an
-   amendment; the key-update cascade case (p14) was added with the amendment above.
+2. **Cases added after the preregistration.** The trigger-swap case (p15) and the key-update
+   cascade case (p14) were added on 13 August 2026, about three hours after the preregistration
+   was committed, without an amendment; the amendment above gave p14 its run protocol. (Corrected
+   on 22 December 2026: this item said that p14 was added with the amendment.) The swap check,
+   which finds p15, was written on the same day together with this case; decision D4 had named
+   four other new checks. The foreign-key case (p7) was changed on the same day: its first
+   version changed the customer without changing the key and gave no deadlock in 600 test trials,
+   so this statement was replaced by a DELETE (`results/README.md`). Errors in four cases were
+   also repaired on that day: p2 got its table definitions, the key of `orders` in p7 became
+   `serial`, and the trigger functions of p8 and p9 got a `RETURN NEW`.
 3. **Oracle coverage.** The oracle was run for the four deadlock families, the trigger cascade,
    and the safe trigger control only: six of fifteen base cases, 48 of 120 files. The protocols
    planned for recursive-CTE and data-dependent non-termination, cartesian blow-up, N+1,
@@ -168,11 +178,12 @@ that were not recorded as dated amendments at the time they were made.
    construction.
 4. **Trial count.** The formula gives ⌈89.8⌉ = 90 trials for p_min = 0.05, α = 0.01. N = 100 was
    the preregistered and executed count; it exceeds the bound rather than equalling it.
-5. **Analyses not carried out.** Wilson intervals, per-axis degradation curves, the paired
-   McNemar test of the implicit layer ON versus OFF, and the head-to-head with SQLCheck were not
-   performed. The paper reports gate-enforced detection counts, control false positives, DEFER
-   routing, oracle confirmations with hit ranges, differentiator tests showing that the
-   unaugmented graph misses the three lock mechanisms, and a comparison with sqlfluff 4.3.0.
+5. **Analyses not carried out.** Precision and F per class, Wilson intervals, per-axis
+   degradation curves, the paired McNemar test of the implicit layer ON versus OFF, and the
+   head-to-head with SQLCheck were not performed. The paper reports gate-enforced detection
+   counts, control false positives, DEFER routing, oracle confirmations with hit ranges,
+   differentiator tests showing that the unaugmented graph misses the three lock mechanisms, and
+   a comparison with sqlfluff 4.3.0.
 6. **Foreign-key violation noise.** For the FK case (p7) the 23503 noise was first observed in
    the shakedown runs of 13 August 2026 and then recorded in the case header; for p14 it was
    declared in the amendment, which was committed together with that case's first recorded run.
@@ -188,13 +199,63 @@ that were not recorded as dated amendments at the time they were made.
     `--` comments before parsing (`frontend/common.py`, called from `frontend_pg.py`,
     `frontend_tsql.py` and `schema_pg.py`; `tests/test_block_comments.py`). Only
     `corpus_real/pgpartman` contains block comments; its scan was rerun, and two verdicts changed
-    from clean to non_termination (DEFER). The 23 earlier tests still pass (31 with the new file);
-    the sanity gate, `results/benchmark.csv`, `results/detections.csv`, the TPC-C and AdventureWorks
-    scans and `results/tool_compare.csv` re-derive unchanged. The same day, two comment lines in the
-    p14 case headers were translated to English (no SQL changed; the oracle strips comment lines).
-11. **Linter output re-recorded (27 October 2026).** One of the two p14 comment lines translated in
-    item 10 is two characters longer in English (81 characters, over sqlfluff's limit of 80). A rerun
-    of `compare_tools.py` in this repository therefore adds one line-length (LT05) finding to each of
-    the four renamed p14 variants and no longer reproduced `results/tool_compare.csv` byte for byte.
-    The file was re-recorded here: 631 findings instead of the run of record's 627. Table 4 is
-    unchanged.
+    from clean to non_termination (DEFER). The 23 earlier tests still pass (31 with the new
+    file); the sanity gate, `results/benchmark.csv`, `results/detections.csv`, the TPC-C and
+    AdventureWorks scans and `results/tool_compare.csv` re-derive unchanged. The same day, one
+    comment line in the p14 case headers was translated to English, and in another the word
+    "Thai-" was taken out (no SQL changed; the oracle strips comment lines). On 22 December 2026,
+    an invented personnel code in the translated line was replaced by another one, an example of
+    such a code in the next line was taken out, and the explanation of such codes was replaced by
+    one that says less (`README.md`, "Notes on the recorded results").
+11. **Linter output re-recorded (27 October 2026).** The p14 comment line translated in item 10 is
+    two characters longer in English (81 characters, over sqlfluff's limit of 80). A rerun of
+    `compare_tools.py` in this repository therefore adds one line-length (LT05) finding to each of
+    the four renamed p14 variants and no longer reproduced `results/tool_compare.csv` byte for
+    byte. In the other four variants the number stays the same, because the second changed line
+    became five characters shorter and no longer exceeds the limit. The file was re-recorded here:
+    631 findings instead of the run of record's 627. Table 4 of the submitted version is unchanged.
+12. **Run of the second amendment one day early (21 December 2026).** The amendment planned the
+    official run for 22 December 2026. It took place on 21 December 2026, from 12:31 to 13:06
+    (UTC+7). The cases, the programs, the commands, their order and the numbers of trials were
+    those of the amendment. On that day, all of its measurements were run and none was repeated.
+    The longer pause of its section 7 was not needed. On 22 December 2026, the commands were run
+    again, only to test `README.md`; the paper uses no number from these tests.
+13. **What the final paper reports (22 December 2026).** Items 5 and 11 describe the paper as it was
+    submitted for review. The final paper no longer has the table of detections per category, the table
+    of the TPC-C scan without foreign keys, and the comparison with sqlfluff; their outputs stay in
+    `results/`, and `paper/SUBMITTED_VERSION.md` explains them. The comparison with and without the
+    added locks was carried out under the second amendment, on five deadlock cases, six controls and
+    the 15 pairs of TPC-C procedures, and without a statistical test (section 7 of the amendment).
+    The second amendment also asks for DEFER in every table (section 2). Table III shows only warnings.
+    The refined version also gave a DEFER beside its warning on p15 and n4, and a DEFER without a
+    warning on two calls of NEWORD, which Section VI names. The column `deferred` of
+    `results/kst/m1_modes/ablation_kst.csv` holds them all.
+14. **Earlier recorded runs (added 22 December 2026).** The file `results/oracle_labels.csv` was
+    first committed in the private repository on 13 August 2026, with the results of the third
+    test run (its log is `results/oracle_v1_shakedown3.log`), and then three times on 1 September
+    2026, each time with a new run: at 13:23, 13:43 and 14:36. Table I reports the last one. The
+    earlier ones had six variants of each case and were replaced, although section 4 calls
+    `results/` append-only. The last one was made after the corpus had grown to eight variants.
+    On 13 August and at 13:23 the six files of p14 were skipped, because p14 had no run protocol
+    yet. In these four runs, every file that was run behaved as expected. In the runs of 13:23
+    and 13:43, the numbers of trials with a deadlock, of 100, were 4 to 8 and 6 to 14 for p2, 1
+    to 7 and 1 to 6 for p7, 5 to 12 and 5 to 18 for p15, and 6 to 12 for p14 (only at 13:43). The
+    scan of the HammerDB procedures (`results/real_scan_tpcc_pg.csv`), which Section VI of the
+    final paper uses, was also recorded three times on 1 September 2026, at 14:00, 14:25 and
+    14:36. The analyzer was corrected on these procedures in between
+    (`corpus_real/DATA_SOURCES.md`). The first scan gave no deadlock warning; those for NEWORD
+    and DELIVERY appeared in the second. In the third, the cartesian blow-up warning for SLEV
+    became a DEFER. `results/detections.csv` and `results/benchmark.csv` were replaced twice on
+    that day.
+15. **A wider sanity gate (added 22 December 2026).** The gate of section 3 was planned for the
+    base files only. The recall on the rewritten copies was to be the research result, and up to
+    10% false warnings on the controls were allowed. From its first version on, the gate covered
+    all generated files, base files and copies, and allowed no warning on a control. The answers on
+    the copies are therefore all correct by design, and no degradation curve could be measured. The
+    header of `sanity_gate.py` calls this wider gate "locked in prereg"; that is wrong.
+16. **Smaller departures (added 22 December 2026).** The axis "statement form" of section 1 was
+    not built. Each case ran in a fresh schema with commits, not in a transaction with ROLLBACK
+    or in a database of its own (section 2). From the two files that section 4 names, the final
+    paper takes only Table I and the numbers of Section V on the same runs
+    (`results/oracle_labels.csv`). Its other results come from `results/kst/`,
+    `results/real_scan_tpcc_pg.csv` and `results/oracle_v1_shakedown2.log`.

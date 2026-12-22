@@ -1,0 +1,23 @@
+m0047	op	147	need(abs(statistics.median(times) - x["time_ms_median"]) [[<= => <]] 0.0011, f"{where}: the two medians of the time differ")
+m0079	op	190	need(abs(min(e0, e1) - max(s0, s1) - overlap) [[< => <=]] 0.0021, f"{where}: overlap_ms does not follow from the times")
+m0083	op	191	need(not serial or overlap [[< => <=]] 0, f"{where}: two calls overlap in a rehearsal")
+m0109	op	211	need(abs(float(r[f"delay{k}_ms"]) - rng.uniform(0, 0.020) * 1000) [[< => <=]] 0.00051, f"{at}: delay{k} does not follow from the seed")
+m0211	op	313	need(raw["valid"] == trials or raw["trials"] == trials * 3 [[// => /]] 2, f"{where}: stopped before the registered number of trials")
+m0236	op	344	k = 10 if v [[>= => >]] 1 else 100
+m0267	op	375	need(not {"m1_modes", "m1_modes_EI"} [[<= => <]] have, "both m1_modes and m1_modes_EI exist; only one of them can be the official one")
+m0302	op	409	need(abs(a - b) [[<= => <]] 0.0011, f"time.{m}: the two calculations differ")
+m0304	op	413	rep.leave(["has.M", "time.E", "time.I", "time.M", "time.max"] [[+ => -]] [f"cell.{c}.{m}" for c in CASES + PAIRS for m in "EIM"], f"{m1} was not run")
+m0305	op	413	rep.leave(["has.M", "time.E", "time.I", "time.M", "time.max"] + [f"cell.{c}.{m}" for c in CASES [[+ => -]] PAIRS for m in "EIM"], f"{m1} was not run")
+m0309	name	416	if "m1_old_files" in have [[and => or]] not ei:
+m0447	num	599	say(f"only DEFER, {c}, mode {m}: {cells[c][m]['why'][:[[400 => 399]]]}")
+m0448	num	599	say(f"only DEFER, {c}, mode {m}: {cells[c][m]['why'][:[[400 => 401]]]}")
+m0464	num	616	rule("control", f"{c}, {label}: {x['hits']} deadlocks; first message: {x['details'][0][:[[600 => 599]]]}")
+m0465	num	616	rule("control", f"{c}, {label}: {x['hits']} deadlocks; first message: {x['details'][0][:[[600 => 601]]]}")
+m0498	num	650	rule("hold", f"{k}: {x['waits']} waits; first message: {x['details'][0][:[[600 => 599]]]}")
+m0499	num	650	rule("hold", f"{k}: {x['waits']} waits; first message: {x['details'][0][:[[600 => 601]]]}")
+m0511	num	662	rule("pair_dead", f"{p}: {x['hits']} deadlocks; warned by {who}; first message: {x['details'][0][:[[600 => 599]]]}")
+m0512	num	662	rule("pair_dead", f"{p}: {x['hits']} deadlocks; warned by {who}; first message: {x['details'][0][:[[600 => 601]]]}")
+m0534	num	709	fh, indent=[[1 => 0]], ensure_ascii=False)
+m0535	num	709	fh, indent=[[1 => 2]], ensure_ascii=False)
+m0536	name	709	fh, indent=1, ensure_ascii=[[False => True]])
+m0606	drop_need	409	[[need(abs(a - b) <= 0.0011, f"time.{m}: the two calculations differ") => pass]]

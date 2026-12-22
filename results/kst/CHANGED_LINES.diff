@@ -1,0 +1,116 @@
+--- run/oracle_pg.py
++++ here/oracle_pg.py
+@@ -39 +39 @@
+-    sys.exit("pip install psycopg2-binary ก่อน (ใน .venv ของ sqlrisk)")
++    sys.exit("pip install psycopg2-binary first (see requirements.txt)")
+@@ -253 +253 @@
+-        sys.exit(f"{out_path} มีอยู่แล้ว (append-only) — ใช้ --force เพื่อรันทับ")
++        sys.exit(f"{out_path} already exists (append-only) — use --force to overwrite")
+--- run/kst_cases/base/p14_key_update_cascade.sql
++++ here/kst_cases/base/p14_key_update_cascade.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -41,2 +41,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__base.sql
++++ here/corpus_gen/p14_key_update_cascade__base.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -41,2 +41,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v1_rename.sql
++++ here/corpus_gen/p14_key_update_cascade__v1_rename.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): ibis_personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): ibis_personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -41,2 +41,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v2_bury.sql
++++ here/corpus_gen/p14_key_update_cascade__v2_bury.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -44,2 +44,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v3_nest.sql
++++ here/corpus_gen/p14_key_update_cascade__v3_nest.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -44,2 +44,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v4_rename_bury.sql
++++ here/corpus_gen/p14_key_update_cascade__v4_rename_bury.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): kudu_personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): kudu_personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -44,2 +44,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v5_rename_nest.sql
++++ here/corpus_gen/p14_key_update_cascade__v5_rename_nest.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): wren_personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): wren_personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -44,2 +44,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v6_bury_nest.sql
++++ here/corpus_gen/p14_key_update_cascade__v6_bury_nest.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -47,2 +47,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
+--- run/corpus_gen/p14_key_update_cascade__v7_rename_bury_nest.sql
++++ here/corpus_gen/p14_key_update_cascade__v7_rename_bury_nest.sql
+@@ -12,2 +12,2 @@
+--- GROUND_TRUTH: real-world scenario (Thai-enterprise "meaningful key"): fox_personnel
+---   codes encode MUTABLE rank (??????).
++-- GROUND_TRUTH: real-world scenario (enterprise "meaningful key"): fox_personnel
++--   codes encode MUTABLE rank (here the first letter denotes the employee type).
+@@ -47,2 +47,2 @@
+--- GROUND_TRUTH: the วุฒิ-upgrade migration: staff code ?????? -> lecturer code
+---   ??????. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)
++-- GROUND_TRUTH: the degree-upgrade migration: staff code B02002 -> lecturer code
++--   xxxxxx. Key UPDATE takes FOR UPDATE on the row (conflicts with FK KEY SHARE)

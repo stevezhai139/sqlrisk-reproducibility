@@ -1,0 +1,55 @@
+[
+ {
+  "case": "p14",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 100,
+  "hits_client": 100,
+  "hits_counter": 100,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 100,
+   "40P01": 100
+  },
+  "seconds": 107.5
+ },
+ {
+  "case": "n3",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 100,
+   "23503": 100
+  },
+  "seconds": 8.0
+ },
+ {
+  "case": "n6",
+  "protocol": "delayed",
+  "pause_s": 0.05,
+  "one_transaction": true,
+  "trials": 100,
+  "hits": 0,
+  "hits_client": 0,
+  "hits_counter": 0,
+  "unexpected": 0,
+  "min_overlap_ms": 0.2,
+  "overlapped": 100,
+  "states": {
+   "ok": 200
+  },
+  "seconds": 7.9
+ }
+]

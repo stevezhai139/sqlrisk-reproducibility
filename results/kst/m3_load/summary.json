@@ -1,0 +1,16 @@
+{
+ "foreign_keys": 10,
+ "rows": {
+  "warehouse": 2,
+  "district": 20,
+  "customer": 60000,
+  "history": 60000,
+  "item": 100000,
+  "stock": 200000,
+  "orders": 60000,
+  "new_order": 18000,
+  "order_line": 599994
+ },
+ "complete": true,
+ "seconds": 5.9
+}
