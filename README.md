@@ -297,6 +297,4 @@ benchmark result.
 The authors used a generative AI system, Anthropic's Claude. It wrote parts of the analyzer and its
 tests, of the analysis scripts, of the new cases, of the schema and data for the HammerDB pairs and of
 the program that runs them, and it helped to review the code. It also drafted the second amendment, this
-README and the other notes of this repository. Commits that were made with it carry the line
-`Co-Authored-By: Claude`; in `643a46d` the line is missing. The acknowledgment of the paper states how it
-was used for the paper. The authors take full responsibility for all content.
+README and the other notes of this repository. The authors take full responsibility for all content.
